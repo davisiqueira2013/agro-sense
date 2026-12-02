@@ -198,6 +198,7 @@ export const openapi = {
           '400': { description: 'Dados inválidos', content: { 'application/json': { schema: { $ref: '#/components/schemas/Erro' } } } },
           '401': { description: 'E-mail ou senha inválidos', content: { 'application/json': { schema: { $ref: '#/components/schemas/Erro' } } } },
           '403': { description: 'Usuário inativo', content: { 'application/json': { schema: { $ref: '#/components/schemas/Erro' } } } },
+          '429': { description: 'Muitas tentativas de login com falha. Aguarde o tempo indicado no cabeçalho Retry-After', content: { 'application/json': { schema: { $ref: '#/components/schemas/Erro' } } } },
         },
       },
     },

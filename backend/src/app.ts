@@ -6,7 +6,8 @@ import swaggerUi from 'swagger-ui-express';
 import { openapi } from './docs/openapi.js';
 import { prisma } from './lib/prisma.js';
 import { rotaNaoEncontrada, tratarErros } from './middlewares/tratarErros.js';
-import { authRoutes } from './modules/auth/auth.routes.js';
+import { criarAuthRoutes } from './modules/auth/auth.routes.js';
+import type { OpcoesLimite } from './middlewares/limitarTentativasLogin.js';
 import { alertasRoutes } from './modules/alertas/alertas.routes.js';
 import { atividadesRoutes } from './modules/atividades/atividades.routes.js';
 import { dashboardRoutes } from './modules/dashboard/dashboard.routes.js';
@@ -18,8 +19,18 @@ import { usuariosRoutes } from './modules/usuarios/usuarios.routes.js';
 
 // Monta a aplicação Express: middlewares globais, documentação e rotas.
 // Os módulos (auth, talhões, atividades...) são registrados sob /api.
-export function criarApp() {
+export type OpcoesApp = { limiteLogin?: OpcoesLimite };
+
+export function criarApp(opcoes: OpcoesApp = {}) {
   const app = express();
+
+  // Atrás de um proxy (Render), o IP real do cliente vem no cabeçalho X-Forwarded-For.
+  // TRUST_PROXY=1 confia no primeiro proxy; sem isso, req.ip seria o IP do proxy
+  // e o limite de tentativas de login valeria para todos os usuários juntos.
+  if (process.env.TRUST_PROXY) {
+    const valor = Number(process.env.TRUST_PROXY);
+    app.set('trust proxy', Number.isFinite(valor) ? valor : process.env.TRUST_PROXY);
+  }
 
   // CORS_ORIGIN aceita uma ou mais origens separadas por vírgula.
   // Um host sem protocolo (ex.: agro-sense.onrender.com) vira https://host.
@@ -57,7 +68,7 @@ export function criarApp() {
   });
 
   // Módulos da API.
-  app.use('/api/auth', authRoutes);
+  app.use('/api/auth', criarAuthRoutes(opcoes.limiteLogin));
   app.use('/api/talhoes', talhoesRoutes);
   app.use('/api/atividades', atividadesRoutes);
   app.use('/api/insumos', insumosRoutes);

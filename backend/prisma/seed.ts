@@ -11,7 +11,9 @@ import bcrypt from 'bcryptjs';
 import { prisma } from '../src/lib/prisma.js';
 import { gerar as gerarRelatorio } from '../src/modules/relatorios/relatorios.service.js';
 
-const SENHA_PADRAO = 'agrosense123';
+// Senha dos usuários de demonstração. Pode ser trocada pela variável SEED_SENHA
+// (ex.: numa publicação que não seja para a banca). Os testes usam a padrão.
+const SENHA_PADRAO = process.env.SEED_SENHA || 'agrosense123';
 
 /** Data a partir de hoje: diasAPartirDeHoje(-3) = três dias atrás, às 8h. */
 function dia(diasAPartirDeHoje: number, hora = 8) {
@@ -177,7 +179,7 @@ export async function popular() {
   };
   if (process.env.NODE_ENV !== 'test') {
     console.log('Seed concluído:', contagem);
-    console.log(`Login de teste: rodrigo@agrosense.com.br / ${SENHA_PADRAO} (mesma senha para todos os usuários)`);
+    console.log(`Login de teste: rodrigo@agrosense.com.br / ${process.env.SEED_SENHA ? '(senha definida em SEED_SENHA)' : SENHA_PADRAO} (mesma senha para todos os usuários)`);
   }
 }
 

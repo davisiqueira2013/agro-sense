@@ -30,6 +30,9 @@ services:
         value: "22"
       - key: TZ
         value: America/Sao_Paulo
+      # O Render fica na frente da API como proxy: confia no primeiro X-Forwarded-For para obter o IP real.
+      - key: TRUST_PROXY
+        value: "1"
       - key: FRONTEND_DIST
         value: ../frontend/dist
       - key: DATABASE_URL
