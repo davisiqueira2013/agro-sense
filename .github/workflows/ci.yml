@@ -1,0 +1,67 @@
+# Verificação automática a cada push e pull request:
+# testes da API contra um PostgreSQL real, lint, checagem de tipos e build do frontend.
+# Um PR só deve ser integrado à main com todos os jobs verdes.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: Backend (tipos + testes)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: agrosense
+          POSTGRES_PASSWORD: agrosense
+          POSTGRES_DB: agrosense
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U agrosense"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      TZ: America/Sao_Paulo
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+      # Cria o banco agrosense_test, aplica as migrations e roda todos os testes (.env.test).
+      - run: npm test
+
+  frontend:
+    name: Frontend (lint + tipos + testes + build)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npx tsc --noEmit
+      - run: npm test --if-present
+      - run: npm run build

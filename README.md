@@ -148,6 +148,10 @@ npm test
 
 O arquivo `render.yaml` publica o sistema no plano gratuito do Render em poucos cliques: um banco PostgreSQL e um serviço web em que a API também entrega o site, no mesmo endereço. Veja o passo a passo em [DEPLOY.md](DEPLOY.md).
 
+## 🔁 Integração contínua
+
+A cada push e pull request, o GitHub Actions ([`ci.yml`](.github/workflows/ci.yml)) roda os testes da API contra um PostgreSQL 16, o lint, a checagem de tipos, os testes e o build do frontend. O fluxo de branches, PRs e revisão está em [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## 📁 Estrutura do repositório
 
 ```
