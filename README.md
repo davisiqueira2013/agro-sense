@@ -162,7 +162,7 @@ agro-sense/
 │   │   ├── server.ts            # Sobe a API na porta 3333
 │   │   ├── docs/openapi.ts      # Especificação exibida em /api/docs
 │   │   ├── lib/                 # prisma.ts, token.ts (JWT), env.ts, AppError.ts
-│   │   ├── middlewares/         # autenticar, exigirPerfil, tratarErros
+│   │   ├── middlewares/         # autenticar, exigirPerfil, limitarTentativasLogin, tratarErros
 │   │   └── modules/             # auth/, talhoes/, atividades/, insumos/, dashboard/, alertas/, diario/, usuarios/ (routes, controller, service, schema)
 │   ├── prisma.config.ts         # Configuração do Prisma (schema, migrations, seed)
 │   ├── .env.example             # PORT, CORS_ORIGIN, DATABASE_URL, JWT_SECRET
