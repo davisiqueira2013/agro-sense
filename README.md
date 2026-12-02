@@ -125,7 +125,7 @@ Acesse http://localhost:5173 e entre com um dos usuários da tabela acima (ex.: 
 
 ## 🧪 Testes automatizados
 
-A API tem 61 testes automatizados (Vitest + Supertest) que cobrem as regras de negócio RN01 a RN12, a autenticação, os perfis de acesso e a integração entre módulos. Eles rodam contra um PostgreSQL real, em um banco separado (`agrosense_test`), criado e migrado automaticamente; o banco de desenvolvimento não é tocado. O Open-Meteo é simulado nos testes, então não é preciso internet.
+A API tem 65 testes automatizados (Vitest + Supertest) que cobrem as regras de negócio RN01 a RN12, a autenticação, o limite de tentativas de login, os perfis de acesso e a integração entre módulos. Eles rodam contra um PostgreSQL real, em um banco separado (`agrosense_test`), criado e migrado automaticamente; o banco de desenvolvimento não é tocado. O Open-Meteo é simulado nos testes, então não é preciso internet.
 
 Com o banco do Docker no ar (`npm run db:up`):
 
@@ -141,6 +141,7 @@ npm test
 | `backend/tests/alertas.test.ts` | RN09 (alertas da previsão, limites e falha do serviço externo) |
 | `backend/tests/diario-usuarios.test.ts` | RN10 (autoria do diário) e RN11 (gestão de usuários) |
 | `backend/tests/relatorios.test.ts` | RN12 (geração, download e permissões dos relatórios em PDF) |
+| `backend/tests/limite-login.test.ts` | Bloqueio após tentativas de login com falha (proteção contra força bruta) |
 | `backend/tests/sistema.test.ts` | Health check, documentação, CORS e formato de erro |
 
 ## 🌐 Publicação

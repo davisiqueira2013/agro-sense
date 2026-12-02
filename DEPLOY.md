@@ -26,6 +26,13 @@ Login de demonstração: `rodrigo@agrosense.com.br` / `agrosense123` (perfil Adm
 
 O `JWT_SECRET` é gerado pelo Render e a `DATABASE_URL` vem do banco criado pelo Blueprint; nada precisa ser digitado.
 
+> **Senha de demonstração:** a senha acima fica pública de propósito, para a banca avaliadora acessar o sistema. Numa publicação real, defina a variável `SEED_SENHA` no serviço **antes do primeiro deploy** (o seed passa a usá-la no lugar de `agrosense123`) ou troque a senha do administrador logo após entrar.
+
+## Segurança do login
+
+- **Limite de tentativas:** depois de 5 senhas erradas para o mesmo e-mail (ou 20 falhas vindas do mesmo IP) em 15 minutos, o login responde `429 MUITAS_TENTATIVAS` até a janela terminar. Um login certo zera o contador da conta. Os valores podem ser ajustados com `LOGIN_MAX_TENTATIVAS`, `LOGIN_MAX_TENTATIVAS_IP` e `LOGIN_JANELA_MINUTOS`.
+- **IP real atrás do proxy:** o `render.yaml` define `TRUST_PROXY=1`, para a API enxergar o IP do visitante (e não o do proxy do Render) ao contar as tentativas.
+
 ## Depois de publicado
 
 - **Atualizações:** cada merge na `main` gera um novo deploy automático.
