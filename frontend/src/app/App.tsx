@@ -4,7 +4,7 @@ import { useAuth } from '../contexts/AuthContext';
 import { alertasService } from '../services/alertasService';
 import { Header } from './components/layout/Header';
 import { Sidebar } from './components/layout/Sidebar';
-import { NOME_FAZENDA } from './data/mockData';
+import { NOME_FAZENDA } from '../config';
 import { menuDoPerfil, nomeDoPerfil } from './navigation';
 import { AlertasPage } from './pages/AlertasPage';
 import { AtividadesPage } from './pages/AtividadesPage';

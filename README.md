@@ -169,14 +169,13 @@ agro-sense/
 │   └── tsconfig.json
 ├── frontend/
 │   ├── src/
-│   │   ├── config.ts            # VITE_API_URL
+│   │   ├── config.ts            # VITE_API_URL e nome da fazenda
 │   │   ├── services/            # api.ts (cliente HTTP + token) e um service por módulo
 │   │   ├── contexts/            # AuthContext (usuário logado, login e logout)
 │   │   └── app/
 │   │       ├── App.tsx          # Autenticação e navegação entre telas
 │   │       ├── pages/           # Uma tela por arquivo
-│   │       ├── components/      # layout/, shared/ e ui/ (shadcn)
-│   │       ├── data/mockData.ts # Configurações fixas da interface (nome da fazenda)
+│   │       ├── components/      # um diretório por módulo, layout/, shared/ e ui/ (só os componentes shadcn usados)
 │   │       ├── lib/tones.ts     # Cores por status e severidade
 │   │       └── types.ts         # Tipos de domínio
 │   ├── .env.example             # VITE_API_URL

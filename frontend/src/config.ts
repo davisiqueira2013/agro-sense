@@ -13,3 +13,6 @@ function enderecoDaApi(valor: string | undefined) {
 }
 
 export const API_URL = enderecoDaApi(import.meta.env.VITE_API_URL);
+
+/** Nome da propriedade exibido na barra lateral. */
+export const NOME_FAZENDA = 'Fazenda Figueiredo';
