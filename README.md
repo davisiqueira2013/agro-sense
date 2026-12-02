@@ -120,7 +120,8 @@ Acesse http://localhost:5173 e entre com um dos usuários da tabela acima (ex.: 
 | `npm run dev:api` | API em modo desenvolvimento (recarrega ao salvar) |
 | `npm run dev:web` | Frontend em modo desenvolvimento |
 | `npm run build` | Compila backend e frontend |
-| `npm test` | Roda os testes automatizados da API |
+| `npm test` | Roda os testes automatizados da API e da interface |
+| `npm run test:web` | Só os testes da interface (não precisa de banco) |
 | `npm run lint` | Verifica o código do frontend com ESLint |
 
 ## 🧪 Testes automatizados
@@ -130,7 +131,7 @@ A API tem 61 testes automatizados (Vitest + Supertest) que cobrem as regras de n
 Com o banco do Docker no ar (`npm run db:up`):
 
 ```bash
-npm test
+npm test        # API e interface
 ```
 
 | Arquivo | O que cobre |
@@ -142,6 +143,17 @@ npm test
 | `backend/tests/diario-usuarios.test.ts` | RN10 (autoria do diário) e RN11 (gestão de usuários) |
 | `backend/tests/relatorios.test.ts` | RN12 (geração, download e permissões dos relatórios em PDF) |
 | `backend/tests/sistema.test.ts` | Health check, documentação, CORS e formato de erro |
+
+### Testes da interface
+
+O frontend tem 24 testes (Vitest + Testing Library, em um navegador simulado com jsdom). A API é simulada por `src/test/apiFalsa.ts`, então eles rodam sem backend nem banco: `npm run test:web`.
+
+| Arquivo | O que cobre |
+| --- | --- |
+| `frontend/src/app/pages/LoginPage.test.tsx` | Validação do formulário, erro de senha, bloqueio por tentativas (429), entrada no Dashboard, menu por perfil, sessão recusada e Sair |
+| `frontend/src/app/pages/EstoquePage.test.tsx` | Lista e status dos insumos, LEITOR sem ações, saída com saldo previsto, saldo insuficiente (RN06), validação e filtros |
+| `frontend/src/services/api.test.ts` | Token no cabeçalho, erros da API, validação (400), sessão expirada (401) e API fora do ar |
+| `frontend/src/app/lib/regras.test.ts` | Permissões por perfil (RN02, RN10), menu e formatação pt-BR |
 
 ## 🌐 Publicação
 
