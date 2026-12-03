@@ -24,7 +24,7 @@
     "start:prod": "prisma migrate deploy && tsx prisma/seed.ts --se-vazio && node dist/server.js"
   },
   "dependencies": {
-    "@prisma/adapter-pg": "7.10.0",
+    "@prisma/adapter-pg": "7.10.1",
     "@prisma/client": "7.10.0",
     "bcryptjs": "^3.0.3",
     "cors": "^2.8.6",
