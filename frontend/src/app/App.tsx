@@ -80,7 +80,20 @@ export default function App() {
         onFechar={() => setMenuAberto(false)}
       />
       <main className="flex-1 min-w-0 lg:ml-64 min-h-screen bg-[#08100A] text-gray-200">
-        <Header abaAtual={aba} nomeUsuario={usuario.nome} temNotificacao={alertasAtivos > 0} onAbrirMenu={() => setMenuAberto(true)} />
+        <Header
+          abaAtual={aba}
+          usuario={{
+            nome: usuario.nome,
+            email: usuario.email,
+            cargo: usuario.cargo,
+            perfil: nomeDoPerfil[usuario.perfil],
+            fazenda: NOME_FAZENDA,
+          }}
+          alertasAtivos={alertasAtivos}
+          onVerAlertas={() => setAbaAtual('Alertas Climáticos')}
+          onSair={sair}
+          onAbrirMenu={() => setMenuAberto(true)}
+        />
         <div className="p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto">{paginas[aba]}</div>
       </main>
     </div>
