@@ -118,7 +118,10 @@ export async function sincronizar() {
   for (const [i, resultado] of resultados.entries()) {
     const talhao = comCoordenadas[i];
     if (resultado.status === 'rejected') {
-      falhas.push({ talhao: talhao.nome, motivo: String(resultado.reason?.message ?? resultado.reason) });
+      const erro = resultado.reason;
+      // Em falhas de rede, o fetch devolve "fetch failed" e o motivo real fica em erro.cause.
+      const causa = erro?.cause ? ` (${String(erro.cause?.code ?? erro.cause?.message ?? erro.cause)})` : '';
+      falhas.push({ talhao: talhao.nome, motivo: String(erro?.message ?? erro) + causa });
       continue;
     }
     const previsao = resultado.value;
@@ -142,6 +145,11 @@ export async function sincronizar() {
         riscos.VENTO_FORTE.push({ talhaoId: talhao.id, dia: dia.data, texto: `${talhao.nome}: rajadas de ${numero(dia.rajadaKmh)} km/h` });
       }
     }
+  }
+
+  if (falhas.length > 0) {
+    // Registra no log do servidor o motivo de cada falha do Open-Meteo, para diagnóstico.
+    console.warn('[clima] Falha ao consultar o Open-Meteo:', JSON.stringify(falhas));
   }
 
   if (falhas.length === comCoordenadas.length) {
