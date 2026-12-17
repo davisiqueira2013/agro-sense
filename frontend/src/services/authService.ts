@@ -10,4 +10,8 @@ export const authService = {
 
   /** GET /api/auth/me — confere se o token salvo ainda vale. */
   me: () => api<UsuarioLogado>('/auth/me'),
+
+  /** POST /api/auth/senha — o usuário logado troca a própria senha. */
+  trocarSenha: (senhaAtual: string, novaSenha: string) =>
+    api<UsuarioLogado>('/auth/senha', { method: 'POST', body: JSON.stringify({ senhaAtual, novaSenha }) }),
 };

@@ -15,3 +15,4 @@ usuariosRoutes.get('/', exigirPerfil('ADMIN'), usuariosController.listar);
 usuariosRoutes.post('/', exigirPerfil('ADMIN'), usuariosController.criar);
 usuariosRoutes.put('/:id', exigirPerfil('ADMIN'), usuariosController.atualizar);
 usuariosRoutes.patch('/:id/status', exigirPerfil('ADMIN'), usuariosController.alterarStatus);
+usuariosRoutes.post('/:id/redefinir-senha', exigirPerfil('ADMIN'), usuariosController.redefinirSenha);

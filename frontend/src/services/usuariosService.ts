@@ -18,4 +18,8 @@ export const usuariosService = {
   /** PATCH /api/usuarios/:id/status (ADMIN) — RN11 */
   alterarStatus: (id: number, ativo: boolean) =>
     api<Usuario>(`/usuarios/${id}/status`, { method: 'PATCH', body: JSON.stringify({ ativo }) }),
+
+  /** POST /api/usuarios/:id/redefinir-senha (ADMIN) — devolve a senha temporária uma única vez. */
+  redefinirSenha: (id: number) =>
+    api<{ senhaTemporaria: string }>(`/usuarios/${id}/redefinir-senha`, { method: 'POST' }),
 };

@@ -2,10 +2,10 @@ import bcrypt from 'bcryptjs';
 import { AppError } from '../../lib/AppError.js';
 import { prisma } from '../../lib/prisma.js';
 import { gerarToken } from '../../lib/token.js';
-import type { LoginEntrada } from './auth.schema.js';
+import type { LoginEntrada, TrocarSenhaEntrada } from './auth.schema.js';
 
 /** Campos do usuário que podem ir para o frontend (nunca a senha). */
-const camposPublicos = { id: true, nome: true, email: true, cargo: true, perfil: true, ativo: true } as const;
+const camposPublicos = { id: true, nome: true, email: true, cargo: true, perfil: true, ativo: true, trocarSenha: true } as const;
 
 /**
  * RN01 — Login.
@@ -32,4 +32,21 @@ export async function buscarUsuarioLogado(id: number) {
   const usuario = await prisma.usuario.findUnique({ where: { id }, select: camposPublicos });
   if (!usuario) throw new AppError(404, 'NAO_ENCONTRADO', 'Usuário não encontrado');
   return usuario;
+}
+
+/**
+ * O próprio usuário troca a senha (perfil ou primeiro acesso após redefinição).
+ * Confere a senha atual e desliga o aviso de senha temporária.
+ */
+export async function trocarSenha(id: number, { senhaAtual, novaSenha }: TrocarSenhaEntrada) {
+  const usuario = await prisma.usuario.findUnique({ where: { id } });
+  if (!usuario) throw new AppError(404, 'NAO_ENCONTRADO', 'Usuário não encontrado');
+  if (!(await bcrypt.compare(senhaAtual, usuario.senhaHash))) {
+    throw new AppError(422, 'SENHA_ATUAL_INCORRETA', 'A senha atual está incorreta');
+  }
+  return prisma.usuario.update({
+    where: { id },
+    data: { senhaHash: await bcrypt.hash(novaSenha, 10), trocarSenha: false },
+    select: camposPublicos,
+  });
 }

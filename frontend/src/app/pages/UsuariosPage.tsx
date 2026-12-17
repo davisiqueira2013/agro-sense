@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { toast } from 'sonner';
-import { Pencil, Power, UserPlus } from 'lucide-react';
+import { KeyRound, Pencil, Power, UserPlus } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
 import { ApiError } from '../../services/api';
 import { usuariosService } from '../../services/usuariosService';
@@ -10,6 +10,7 @@ import { DataTable } from '../components/shared/DataTable';
 import { ErroCarregamento } from '../components/shared/Estados';
 import { PageHeader } from '../components/shared/PageHeader';
 import { PrimaryButton } from '../components/shared/Buttons';
+import { SenhaTemporariaDialog } from '../components/usuarios/SenhaTemporariaDialog';
 import { UsuarioFormDialog } from '../components/usuarios/UsuarioFormDialog';
 import { nomeDoPerfil } from '../navigation';
 import type { Perfil, Usuario } from '../types';
@@ -28,6 +29,8 @@ export function UsuariosPage() {
   const [formulario, setFormulario] = useState<{ aberto: boolean; usuario?: Usuario }>({ aberto: false });
   const [paraDesativar, setParaDesativar] = useState<Usuario | null>(null);
   const [processando, setProcessando] = useState<number | null>(null);
+  const [paraRedefinir, setParaRedefinir] = useState<Usuario | null>(null);
+  const [senhaGerada, setSenhaGerada] = useState<{ nome: string; senha: string } | null>(null);
 
   // GET /api/usuarios (somente ADMIN)
   const carregar = useCallback(async () => {
@@ -60,6 +63,19 @@ export function UsuariosPage() {
     } finally {
       setProcessando(null);
       setParaDesativar(null);
+    }
+  };
+
+  // POST /api/usuarios/:id/redefinir-senha — esqueci minha senha
+  const redefinirSenha = async (u: Usuario) => {
+    try {
+      const { senhaTemporaria } = await usuariosService.redefinirSenha(u.id);
+      setParaRedefinir(null);
+      setSenhaGerada({ nome: u.nome, senha: senhaTemporaria });
+      carregar();
+    } catch (falha) {
+      toast.error(falha instanceof ApiError ? falha.message : 'Não foi possível redefinir a senha');
+      setParaRedefinir(null);
     }
   };
 
@@ -105,6 +121,11 @@ export function UsuariosPage() {
                     <span className={`px-2 py-1 rounded text-xs font-bold border ${u.ativo ? 'bg-[#122216] border-green-900/50 text-green-500' : 'bg-[#08100A] border-[#1A2E20] text-gray-500'}`}>
                       {u.ativo ? 'Ativo' : 'Inativo'}
                     </span>
+                    {u.ativo && u.trocarSenha && (
+                      <span title="Entrou com senha temporária e ainda não criou a própria" className="ml-1 px-2 py-1 rounded text-xs border border-yellow-900/50 text-yellow-500 bg-[#08100A]">
+                        Senha temporária
+                      </span>
+                    )}
                   </td>
                   <td className="py-2">
                     <div className="flex items-center gap-1">
@@ -112,6 +133,12 @@ export function UsuariosPage() {
                         className="p-1.5 text-gray-500 hover:text-white hover:bg-[#122216] rounded-md cursor-pointer">
                         <Pencil size={14} />
                       </button>
+                      {!ehVoce && u.ativo && (
+                        <button type="button" onClick={() => setParaRedefinir(u)} title="Redefinir senha" aria-label={`Redefinir senha de ${u.nome}`}
+                          className="p-1.5 text-gray-500 hover:text-white hover:bg-[#122216] rounded-md cursor-pointer">
+                          <KeyRound size={14} />
+                        </button>
+                      )}
                       {!ehVoce && (
                         <button type="button" disabled={processando === u.id}
                           onClick={() => (u.ativo ? setParaDesativar(u) : alterarStatus(u, true))}
@@ -145,6 +172,15 @@ export function UsuariosPage() {
         onCancelar={() => setParaDesativar(null)}
         onConfirmar={() => alterarStatus(paraDesativar!, false)}
       />
+      <ConfirmarExclusao
+        aberto={!!paraRedefinir}
+        titulo={`Redefinir a senha de ${paraRedefinir?.nome ?? ''}?`}
+        descricao="A senha atual deixa de funcionar na hora. O sistema gera uma senha temporária para você repassar, e no próximo acesso a pessoa cria uma senha nova."
+        textoConfirmar="Gerar senha temporária"
+        onCancelar={() => setParaRedefinir(null)}
+        onConfirmar={() => redefinirSenha(paraRedefinir!)}
+      />
+      <SenhaTemporariaDialog nome={senhaGerada?.nome ?? ''} senha={senhaGerada?.senha ?? null} onFechar={() => setSenhaGerada(null)} />
     </div>
   );
 }

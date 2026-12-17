@@ -15,6 +15,7 @@ export function LoginPage() {
   const [senha, setSenha] = useState('');
   const [erro, setErro] = useState('');
   const [enviando, setEnviando] = useState(false);
+  const [ajudaSenha, setAjudaSenha] = useState(false);
 
   const enviar = async (evento: FormEvent) => {
     evento.preventDefault();
@@ -93,6 +94,19 @@ export function LoginPage() {
           {enviando && <Loader2 size={18} className="animate-spin" />}
           {enviando ? 'Entrando...' : 'Entrar'}
         </button>
+
+        <div className="text-center">
+          <button type="button" onClick={() => setAjudaSenha((v) => !v)} aria-expanded={ajudaSenha}
+            className="text-xs font-mono text-[#5C8065] hover:text-green-400 underline-offset-4 hover:underline cursor-pointer">
+            Esqueci minha senha
+          </button>
+        </div>
+        {ajudaSenha && (
+          <div role="note" className="p-3 rounded-lg border border-[#1A2E20] bg-[#08100A] text-sm text-gray-300 space-y-1">
+            <p>Peça ao administrador da fazenda para redefinir a sua senha em Usuários.</p>
+            <p className="text-[#5C8065] font-mono text-xs">Ele gera uma senha temporária. Entre com ela e o sistema pede para você criar uma senha nova.</p>
+          </div>
+        )}
       </form>
     </div>
   );

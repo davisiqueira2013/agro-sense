@@ -8,5 +8,6 @@ export function criarAuthRoutes(limiteLogin?: OpcoesLimite) {
   const authRoutes = Router();
   authRoutes.post('/login', limitarTentativasLogin(limiteLogin), authController.login);
   authRoutes.get('/me', autenticar, authController.me);
+  authRoutes.post('/senha', autenticar, authController.trocarSenha);
   return authRoutes;
 }

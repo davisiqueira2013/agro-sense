@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Bell, LogOut, Menu } from 'lucide-react';
+import { Bell, KeyRound, LogOut, Menu } from 'lucide-react';
 import type { TabId } from '../../types';
 import { Avatar } from '../shared/Avatar';
 
@@ -11,11 +11,12 @@ type HeaderProps = {
   /** Abre a tela de Alertas Climáticos. */
   onVerAlertas: () => void;
   onSair: () => void;
+  onAlterarSenha: () => void;
   /** Abre o menu lateral no celular/tablet. */
   onAbrirMenu: () => void;
 };
 
-export function Header({ abaAtual, usuario, alertasAtivos, onVerAlertas, onSair, onAbrirMenu }: HeaderProps) {
+export function Header({ abaAtual, usuario, alertasAtivos, onVerAlertas, onSair, onAlterarSenha, onAbrirMenu }: HeaderProps) {
   const [perfilAberto, setPerfilAberto] = useState(false);
   const areaPerfil = useRef<HTMLDivElement>(null);
 
@@ -106,6 +107,16 @@ export function Header({ abaAtual, usuario, alertasAtivos, onVerAlertas, onSair,
                   <dd className="text-gray-200 text-right">{usuario.fazenda}</dd>
                 </div>
               </dl>
+              <button
+                type="button"
+                onClick={() => {
+                  setPerfilAberto(false);
+                  onAlterarSenha();
+                }}
+                className="w-full flex items-center justify-center gap-2 px-3 py-2 mb-2 rounded-lg border border-[#1A2E20] text-gray-300 hover:text-white hover:bg-[#122216] text-sm cursor-pointer"
+              >
+                <KeyRound size={14} /> Alterar senha
+              </button>
               <button
                 type="button"
                 onClick={() => {

@@ -25,3 +25,8 @@ export async function alterarStatus(req: Request, res: Response) {
   const { ativo } = alterarStatusSchema.parse(req.body);
   res.json(await usuariosService.alterarStatus(id, ativo, req.usuario!.id));
 }
+
+export async function redefinirSenha(req: Request, res: Response) {
+  const { id } = idParamSchema.parse(req.params);
+  res.json(await usuariosService.redefinirSenha(id, req.usuario!.id));
+}

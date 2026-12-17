@@ -1,10 +1,11 @@
+import { randomInt } from 'node:crypto';
 import bcrypt from 'bcryptjs';
 import { AppError } from '../../lib/AppError.js';
 import { prisma } from '../../lib/prisma.js';
 import type { AtualizarUsuario, CriarUsuario } from './usuarios.schema.js';
 
 /** Campos que podem sair da API (nunca o hash da senha). */
-const publicos = { id: true, nome: true, email: true, cargo: true, perfil: true, ativo: true, criadoEm: true } as const;
+const publicos = { id: true, nome: true, email: true, cargo: true, perfil: true, ativo: true, trocarSenha: true, criadoEm: true } as const;
 
 export async function listar() {
   return prisma.usuario.findMany({ select: publicos, orderBy: [{ ativo: 'desc' }, { nome: 'asc' }] });
@@ -59,7 +60,8 @@ export async function atualizar(id: number, { senha, ...dados }: AtualizarUsuari
 
   return prisma.usuario.update({
     where: { id },
-    data: { ...dados, ...(senha && { senhaHash: await bcrypt.hash(senha, 10) }) },
+    // Senha definida pelo administrador para outra pessoa vale como temporária.
+    data: { ...dados, ...(senha && { senhaHash: await bcrypt.hash(senha, 10), trocarSenha: id !== adminId }) },
     select: publicos,
   });
 }
@@ -76,4 +78,28 @@ export async function alterarStatus(id: number, ativo: boolean, adminId: number)
     if (atual.perfil === 'ADMIN') await garantirOutroAdminAtivo(id);
   }
   return prisma.usuario.update({ where: { id }, data: { ativo }, select: publicos });
+}
+
+/** Sem letras e números parecidos (0/O, 1/l/I), para ditar a senha sem erro. */
+const ALFABETO_SENHA = 'ABCDEFGHJKMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789';
+
+function gerarSenhaTemporaria(tamanho = 10) {
+  return Array.from({ length: tamanho }, () => ALFABETO_SENHA[randomInt(ALFABETO_SENHA.length)]).join('');
+}
+
+/**
+ * Esqueci minha senha: o administrador gera uma senha temporária para outro usuário.
+ * A senha volta uma única vez na resposta (o banco guarda só o hash) e o usuário
+ * precisa criar uma nova no próximo acesso.
+ */
+export async function redefinirSenha(id: number, adminId: number) {
+  if (id === adminId) {
+    throw new AppError(422, 'AUTO_REDEFINICAO', 'Para trocar a sua própria senha, use "Alterar senha" no seu perfil');
+  }
+  const atual = await buscar(id);
+  if (!atual.ativo) throw new AppError(422, 'USUARIO_INATIVO', 'Ative o usuário antes de redefinir a senha');
+
+  const senhaTemporaria = gerarSenhaTemporaria();
+  await prisma.usuario.update({ where: { id }, data: { senhaHash: await bcrypt.hash(senhaTemporaria, 10), trocarSenha: true } });
+  return { senhaTemporaria };
 }
