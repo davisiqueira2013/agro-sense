@@ -16,6 +16,19 @@ describe('Esqueci minha senha', () => {
     expect(screen.getByRole('note')).toHaveTextContent('Peça ao administrador da fazenda para redefinir a sua senha');
   });
 
+  it('o login explica que a conta é criada pelo administrador', async () => {
+    simularApi({});
+    abrirSistema();
+    const usuario = userEvent.setup();
+    await usuario.click(screen.getByRole('button', { name: 'Criar conta' }));
+    expect(screen.getByRole('note')).toHaveTextContent('As contas são criadas pelo administrador da fazenda');
+
+    // Um aviso por vez: abrir o outro fecha este.
+    await usuario.click(screen.getByRole('button', { name: 'Esqueci minha senha' }));
+    expect(screen.getAllByRole('note')).toHaveLength(1);
+    expect(screen.getByRole('note')).toHaveTextContent('redefinir a sua senha');
+  });
+
   it('quem entra com senha temporária precisa criar uma senha nova antes de usar o sistema', async () => {
     comSessao();
     const { chamadas } = simularApi({

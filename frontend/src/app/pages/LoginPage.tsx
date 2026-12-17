@@ -15,7 +15,9 @@ export function LoginPage() {
   const [senha, setSenha] = useState('');
   const [erro, setErro] = useState('');
   const [enviando, setEnviando] = useState(false);
-  const [ajudaSenha, setAjudaSenha] = useState(false);
+  // Qual aviso está aberto abaixo do formulário: "Esqueci minha senha" ou "Criar conta".
+  const [ajuda, setAjuda] = useState<'senha' | 'conta' | null>(null);
+  const alternarAjuda = (qual: 'senha' | 'conta') => setAjuda((atual) => (atual === qual ? null : qual));
 
   const enviar = async (evento: FormEvent) => {
     evento.preventDefault();
@@ -95,16 +97,26 @@ export function LoginPage() {
           {enviando ? 'Entrando...' : 'Entrar'}
         </button>
 
-        <div className="text-center">
-          <button type="button" onClick={() => setAjudaSenha((v) => !v)} aria-expanded={ajudaSenha}
+        <div className="flex justify-center gap-6">
+          <button type="button" onClick={() => alternarAjuda('senha')} aria-expanded={ajuda === 'senha'}
             className="text-xs font-mono text-[#5C8065] hover:text-green-400 underline-offset-4 hover:underline cursor-pointer">
             Esqueci minha senha
           </button>
+          <button type="button" onClick={() => alternarAjuda('conta')} aria-expanded={ajuda === 'conta'}
+            className="text-xs font-mono text-[#5C8065] hover:text-green-400 underline-offset-4 hover:underline cursor-pointer">
+            Criar conta
+          </button>
         </div>
-        {ajudaSenha && (
+        {ajuda === 'senha' && (
           <div role="note" className="p-3 rounded-lg border border-[#1A2E20] bg-[#08100A] text-sm text-gray-300 space-y-1">
             <p>Peça ao administrador da fazenda para redefinir a sua senha em Usuários.</p>
             <p className="text-[#5C8065] font-mono text-xs">Ele gera uma senha temporária. Entre com ela e o sistema pede para você criar uma senha nova.</p>
+          </div>
+        )}
+        {ajuda === 'conta' && (
+          <div role="note" className="p-3 rounded-lg border border-[#1A2E20] bg-[#08100A] text-sm text-gray-300 space-y-1">
+            <p>As contas são criadas pelo administrador da fazenda. Peça para ele cadastrar você em Usuários.</p>
+            <p className="text-[#5C8065] font-mono text-xs">Ele define o seu perfil de acesso (Administrador, Técnico ou Leitor) e uma senha inicial. Assim os dados da fazenda ficam protegidos.</p>
           </div>
         )}
       </form>
