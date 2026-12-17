@@ -12,6 +12,8 @@ import { DashboardPage } from './pages/DashboardPage';
 import { DiarioCampoPage } from './pages/DiarioCampoPage';
 import { EstoquePage } from './pages/EstoquePage';
 import { LoginPage } from './pages/LoginPage';
+import { TrocarSenhaPage } from './pages/TrocarSenhaPage';
+import { AlterarSenhaDialog } from './components/conta/AlterarSenhaDialog';
 import { RelatoriosPage } from './pages/RelatoriosPage';
 import { TalhoesPage } from './pages/TalhoesPage';
 import { UsuariosPage } from './pages/UsuariosPage';
@@ -22,6 +24,7 @@ export default function App() {
   const [abaAtual, setAbaAtual] = useState<TabId>('Dashboard');
   const [alertasAtivos, setAlertasAtivos] = useState(0);
   const [menuAberto, setMenuAberto] = useState(false);
+  const [alterarSenhaAberto, setAlterarSenhaAberto] = useState(false);
 
   // Contador de alertas ativos no menu e no sino (GET /api/alertas).
   const atualizarContador = useCallback(() => {
@@ -46,6 +49,8 @@ export default function App() {
   }
 
   if (!usuario) return <LoginPage />;
+  // Entrou com senha temporária (redefinida pelo administrador): cria a própria senha antes de seguir.
+  if (usuario.trocarSenha) return <TrocarSenhaPage />;
 
   // RN02 — o menu mostra só o que o perfil pode acessar.
   const itens = menuDoPerfil(usuario.perfil);
@@ -80,9 +85,24 @@ export default function App() {
         onFechar={() => setMenuAberto(false)}
       />
       <main className="flex-1 min-w-0 lg:ml-64 min-h-screen bg-[#08100A] text-gray-200">
-        <Header abaAtual={aba} nomeUsuario={usuario.nome} temNotificacao={alertasAtivos > 0} onAbrirMenu={() => setMenuAberto(true)} />
+        <Header
+          abaAtual={aba}
+          usuario={{
+            nome: usuario.nome,
+            email: usuario.email,
+            cargo: usuario.cargo,
+            perfil: nomeDoPerfil[usuario.perfil],
+            fazenda: NOME_FAZENDA,
+          }}
+          alertasAtivos={alertasAtivos}
+          onVerAlertas={() => setAbaAtual('Alertas Climáticos')}
+          onSair={sair}
+          onAlterarSenha={() => setAlterarSenhaAberto(true)}
+          onAbrirMenu={() => setMenuAberto(true)}
+        />
         <div className="p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto">{paginas[aba]}</div>
       </main>
+      <AlterarSenhaDialog aberto={alterarSenhaAberto} onFechar={() => setAlterarSenhaAberto(false)} />
     </div>
   );
 }

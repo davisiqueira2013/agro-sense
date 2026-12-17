@@ -11,6 +11,8 @@ type AuthContextValor = {
   aviso: string;
   login: (email: string, senha: string) => Promise<void>;
   logout: () => void;
+  /** Atualiza os dados do usuário logado (ex.: depois de trocar a senha). */
+  atualizarUsuario: (usuario: UsuarioLogado) => void;
 };
 
 const AuthContext = createContext<AuthContextValor | null>(null);
@@ -53,7 +55,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setUsuario(null);
   }, []);
 
-  return <AuthContext.Provider value={{ usuario, carregando, aviso, login, logout }}>{children}</AuthContext.Provider>;
+  return (
+    <AuthContext.Provider value={{ usuario, carregando, aviso, login, logout, atualizarUsuario: setUsuario }}>{children}</AuthContext.Provider>
+  );
 }
 
 // eslint-disable-next-line react-refresh/only-export-components

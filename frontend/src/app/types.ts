@@ -196,6 +196,7 @@ export type Usuario = {
   cargo: string;
   perfil: Perfil;
   ativo: boolean;
+  trocarSenha?: boolean;
   criadoEm: string;
 };
 
@@ -227,4 +228,6 @@ export type UsuarioLogado = {
   cargo: string;
   perfil: Perfil;
   ativo: boolean;
+  /** true quando a senha é temporária (redefinida pelo administrador). */
+  trocarSenha?: boolean;
 };

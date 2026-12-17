@@ -91,6 +91,8 @@ model Usuario {
   cargo        String
   perfil       Perfil   @default(TECNICO)
   ativo        Boolean  @default(true)
+  /// true quando a senha atual é temporária (gerada pelo administrador): o usuário cria uma nova no próximo acesso.
+  trocarSenha  Boolean  @default(false)
   criadoEm     DateTime @default(now())
   atualizadoEm DateTime @updatedAt
 

@@ -46,6 +46,7 @@ export const openapi = {
           cargo: { type: 'string', example: 'Administrador' },
           perfil: { type: 'string', enum: ['ADMIN', 'TECNICO', 'LEITOR'] },
           ativo: { type: 'boolean', example: true },
+          trocarSenha: { type: 'boolean', example: false, description: 'true quando a senha é temporária e precisa ser trocada' },
         },
       },
       LoginEntrada: {
@@ -199,6 +200,19 @@ export const openapi = {
           '401': { description: 'E-mail ou senha inválidos', content: { 'application/json': { schema: { $ref: '#/components/schemas/Erro' } } } },
           '403': { description: 'Usuário inativo', content: { 'application/json': { schema: { $ref: '#/components/schemas/Erro' } } } },
           '429': { description: 'Muitas tentativas de login com falha. Aguarde o tempo indicado no cabeçalho Retry-After', content: { 'application/json': { schema: { $ref: '#/components/schemas/Erro' } } } },
+        },
+      },
+    },
+    '/auth/senha': {
+      post: {
+        tags: ['Autenticação'],
+        summary: 'O usuário logado troca a própria senha',
+        security: [{ bearerAuth: [] }],
+        requestBody: { required: true, content: { 'application/json': { schema: { type: 'object', required: ['senhaAtual', 'novaSenha'], properties: { senhaAtual: { type: 'string' }, novaSenha: { type: 'string', minLength: 8 } } } } } },
+        responses: {
+          '200': { description: 'Senha alterada', content: { 'application/json': { schema: { $ref: '#/components/schemas/Usuario' } } } },
+          '400': { description: 'Nova senha curta ou igual à atual', content: { 'application/json': { schema: { $ref: '#/components/schemas/Erro' } } } },
+          '422': { description: 'Senha atual incorreta', content: { 'application/json': { schema: { $ref: '#/components/schemas/Erro' } } } },
         },
       },
     },
@@ -584,6 +598,19 @@ export const openapi = {
         security: [{ bearerAuth: [] }],
         requestBody: { required: true, content: { 'application/json': { schema: { type: 'object', properties: { ativo: { type: 'boolean' } } } } } },
         responses: { '200': { description: 'Status alterado', content: { 'application/json': { schema: { $ref: '#/components/schemas/Usuario' } } } }, '422': { description: 'Desativar a própria conta ou o último ADMIN (RN11)', content: { 'application/json': { schema: { $ref: '#/components/schemas/Erro' } } } } },
+      },
+    },
+    '/usuarios/{id}/redefinir-senha': {
+      parameters: [{ name: 'id', in: 'path', required: true, schema: { type: 'integer' } }],
+      post: {
+        tags: ['Usuários'],
+        summary: 'Gera uma senha temporária para quem esqueceu a senha (ADMIN)',
+        description: 'A senha temporária volta uma única vez. No próximo acesso o usuário precisa criar uma nova.',
+        security: [{ bearerAuth: [] }],
+        responses: {
+          '200': { description: 'Senha temporária gerada', content: { 'application/json': { schema: { type: 'object', properties: { senhaTemporaria: { type: 'string', example: 'Kp7mQx3vRa' } } } } } },
+          '422': { description: 'Redefinir a própria senha ou usuário inativo', content: { 'application/json': { schema: { $ref: '#/components/schemas/Erro' } } } },
+        },
       },
     },
     '/usuarios/responsaveis': {
