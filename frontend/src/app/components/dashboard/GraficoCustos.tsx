@@ -5,7 +5,7 @@ import { nomeDaCategoria } from '../../lib/tones';
 import type { CategoriaInsumo, CustoMensal } from '../../types';
 
 // Ordem de empilhamento (de baixo para cima) e cores da paleta categórica
-// validada para o fundo escuro (vizinhos com separação adequada para daltonismo).
+// validada para os dois temas (vizinhos com separação adequada para daltonismo).
 const SERIES: { categoria: CategoriaInsumo; cor: string }[] = [
   { categoria: 'DEFENSIVOS', cor: '#3987e5' },
   { categoria: 'FERTILIZANTES', cor: '#d95926' },
@@ -13,15 +13,17 @@ const SERIES: { categoria: CategoriaInsumo; cor: string }[] = [
   { categoria: 'COMBUSTIVEL', cor: '#c98500' },
 ];
 
-const SUPERFICIE = '#0A140D';
-const TEXTO_SECUNDARIO = '#5C8065';
+// Cores do tema (claro ou escuro), definidas em styles/globals.css.
+const SUPERFICIE = 'var(--superficie)';
+const TEXTO_SECUNDARIO = 'var(--suave)';
+const BORDA = 'var(--borda)';
 
 function Dica({ active, payload, label }: TooltipProps<number, string>) {
   if (!active || !payload?.length) return null;
   const item = payload[0].payload as CustoMensal;
   return (
-    <div className="bg-[#08100A] border border-[#1A2E20] rounded-lg p-3 shadow-xl font-mono text-xs min-w-48">
-      <p className="text-white font-bold mb-2 capitalize">{label}</p>
+    <div className="bg-fundo border border-borda rounded-lg p-3 shadow-xl font-mono text-xs min-w-48">
+      <p className="text-titulo font-bold mb-2 capitalize">{label}</p>
       {[...SERIES].reverse().map(({ categoria, cor }) => (
         <p key={categoria} className="flex items-center justify-between gap-4 text-gray-300 py-0.5">
           <span className="flex items-center gap-2">
@@ -31,7 +33,7 @@ function Dica({ active, payload, label }: TooltipProps<number, string>) {
           <span>{formatarMoeda(item[categoria])}</span>
         </p>
       ))}
-      <p className="flex justify-between gap-4 text-white border-t border-[#1A2E20] mt-2 pt-2">
+      <p className="flex justify-between gap-4 text-titulo border-t border-borda mt-2 pt-2">
         <span>Total</span>
         <span className="font-bold">{formatarMoeda(item.total)}</span>
       </p>
@@ -58,7 +60,7 @@ export function GraficoCustos({ dados }: { dados: CustoMensal[] }) {
         <button
           type="button"
           onClick={() => setVerTabela((v) => !v)}
-          className="text-xs font-mono text-[#5C8065] hover:text-green-500 cursor-pointer"
+          className="text-xs font-mono text-suave hover:text-green-500 cursor-pointer"
         >
           {verTabela ? 'Ver gráfico' : 'Ver tabela'}
         </button>
@@ -67,7 +69,7 @@ export function GraficoCustos({ dados }: { dados: CustoMensal[] }) {
       {verTabela ? (
         <table className="w-full text-xs font-mono text-right">
           <thead>
-            <tr className="text-[#5C8065] border-b border-[#1A2E20]">
+            <tr className="text-suave border-b border-borda">
               <th className="text-left pb-2 font-medium">MÊS</th>
               {[...SERIES].reverse().map(({ categoria }) => (
                 <th key={categoria} className="pb-2 font-medium">{nomeDaCategoria[categoria].toUpperCase()}</th>
@@ -75,12 +77,12 @@ export function GraficoCustos({ dados }: { dados: CustoMensal[] }) {
               <th className="pb-2 font-medium">TOTAL</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#1A2E20]/50 text-gray-300">
+          <tbody className="divide-y divide-borda/50 text-gray-300">
             {dados.map((m) => (
               <tr key={m.mes}>
-                <td className="text-left py-2 capitalize text-white">{m.rotulo}</td>
+                <td className="text-left py-2 capitalize text-titulo">{m.rotulo}</td>
                 {[...SERIES].reverse().map(({ categoria }) => <td key={categoria} className="py-2">{formatarMoeda(m[categoria])}</td>)}
-                <td className="py-2 text-white font-bold">{formatarMoeda(m.total)}</td>
+                <td className="py-2 text-titulo font-bold">{formatarMoeda(m.total)}</td>
               </tr>
             ))}
           </tbody>
@@ -89,12 +91,12 @@ export function GraficoCustos({ dados }: { dados: CustoMensal[] }) {
         <div className="h-56" role="img" aria-label="Custos de compra por mês e categoria">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={dados} margin={{ top: 4, right: 4, left: 4, bottom: 0 }} barCategoryGap="35%">
-              <CartesianGrid vertical={false} stroke="#1A2E20" strokeDasharray="3 3" />
-              <XAxis dataKey="rotulo" tickLine={false} axisLine={{ stroke: '#1A2E20' }}
+              <CartesianGrid vertical={false} stroke={BORDA} strokeDasharray="3 3" />
+              <XAxis dataKey="rotulo" tickLine={false} axisLine={{ stroke: BORDA }}
                 tick={{ fill: TEXTO_SECUNDARIO, fontSize: 11, fontFamily: 'monospace' }} />
               <YAxis width={72} tickLine={false} axisLine={false} tickFormatter={formatarMoedaCompacta}
                 tick={{ fill: TEXTO_SECUNDARIO, fontSize: 10, fontFamily: 'monospace' }} />
-              <Tooltip content={<Dica />} cursor={{ fill: '#122216', opacity: 0.6 }} />
+              <Tooltip content={<Dica />} cursor={{ fill: 'var(--realce)', opacity: 0.6 }} />
               {SERIES.map(({ categoria, cor }, i) => (
                 <Bar
                   key={categoria}

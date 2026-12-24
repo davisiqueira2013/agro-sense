@@ -70,10 +70,10 @@ export function InsumoFormDialog({ aberto, insumo, onFechar, onSalvo }: Props) {
 
   return (
     <Dialog open={aberto} onOpenChange={(abrir) => !abrir && !isSubmitting && onFechar()}>
-      <DialogContent className="bg-[#0C170F] border-[#1A2E20] text-gray-200 sm:max-w-xl">
+      <DialogContent className="bg-superficie border-borda text-gray-200 sm:max-w-xl">
         <DialogHeader>
-          <DialogTitle className="text-white text-xl">{insumo ? `Editar ${insumo.nome}` : 'Novo insumo'}</DialogTitle>
-          <DialogDescription className="text-[#5C8065] font-mono text-xs">
+          <DialogTitle className="text-titulo text-xl">{insumo ? `Editar ${insumo.nome}` : 'Novo insumo'}</DialogTitle>
+          <DialogDescription className="text-suave font-mono text-xs">
             {insumo
               ? 'A quantidade em estoque só muda por entrada ou saída (RN06).'
               : 'Cadastre o insumo. A quantidade inicial é registrada como uma entrada.'}

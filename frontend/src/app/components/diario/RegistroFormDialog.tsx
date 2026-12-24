@@ -62,10 +62,10 @@ export function RegistroFormDialog({ aberto, registro, talhoes, onFechar, onSalv
 
   return (
     <Dialog open={aberto} onOpenChange={(abrir) => !abrir && !isSubmitting && onFechar()}>
-      <DialogContent className="bg-[#0C170F] border-[#1A2E20] text-gray-200 sm:max-w-xl">
+      <DialogContent className="bg-superficie border-borda text-gray-200 sm:max-w-xl">
         <DialogHeader>
-          <DialogTitle className="text-white text-xl">{registro ? 'Editar registro' : 'Novo registro'}</DialogTitle>
-          <DialogDescription className="text-[#5C8065] font-mono text-xs">
+          <DialogTitle className="text-titulo text-xl">{registro ? 'Editar registro' : 'Novo registro'}</DialogTitle>
+          <DialogDescription className="text-suave font-mono text-xs">
             {registro ? `Registro de ${registro.autor.nome}.` : 'O registro fica assinado com o seu nome (RN10).'}
           </DialogDescription>
         </DialogHeader>

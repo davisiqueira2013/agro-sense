@@ -18,7 +18,7 @@ import { nomeDaCategoria, nomeDoStatusInsumo, toneClasses, toneDoInsumo } from '
 import type { CategoriaInsumo, Insumo, ResumoEstoque, StatusInsumo, TipoMovimentacao, Tone } from '../types';
 
 const selectClass =
-  'bg-[#08100A] border border-[#1A2E20] text-gray-300 text-sm rounded-lg px-3 py-2 focus:outline-none focus:border-green-500 font-mono cursor-pointer';
+  'bg-fundo border border-borda text-gray-300 text-sm rounded-lg px-3 py-2 focus:outline-none focus:border-green-500 font-mono cursor-pointer';
 const botaoAcao =
   'flex items-center gap-1 px-2 py-1 rounded-md text-xs font-mono border border-transparent cursor-pointer transition-colors';
 
@@ -93,12 +93,12 @@ export function EstoquePage() {
       <div className={carregando ? 'opacity-60 transition-opacity' : 'transition-opacity'}>
         <DataTable colunas={['INSUMO', 'CATEGORIA', 'QUANTIDADE', 'CUSTO UNIT.', 'STATUS', 'AÇÕES']}>
           {insumos.map((i) => (
-            <tr key={i.id} className="hover:bg-[#122216]/30 transition-colors">
-              <td data-label="Insumo" className="py-3 pr-3 text-white font-semibold">{i.nome}</td>
+            <tr key={i.id} className="hover:bg-realce/30 transition-colors">
+              <td data-label="Insumo" className="py-3 pr-3 text-titulo font-semibold">{i.nome}</td>
               <td data-label="Categoria" className="py-3 pr-3 text-gray-400">{nomeDaCategoria[i.categoria]}</td>
               <td data-label="Quantidade" className="py-3 pr-3 whitespace-nowrap">
-                <span className="text-white">{formatarNumero(i.quantidade)} {i.unidade}</span>
-                <p className="text-[11px] text-[#5C8065]">mín. {formatarNumero(i.estoqueMinimo)} {i.unidade}</p>
+                <span className="text-titulo">{formatarNumero(i.quantidade)} {i.unidade}</span>
+                <p className="text-[11px] text-suave">mín. {formatarNumero(i.estoqueMinimo)} {i.unidade}</p>
               </td>
               <td data-label="Custo unit." className="py-3 pr-3 text-gray-400 whitespace-nowrap">{formatarMoeda(i.custoUnitario)}</td>
               <td data-label="Status" className={`py-3 pr-3 font-bold ${toneClasses[toneDoInsumo[i.status]].text}`}>{nomeDoStatusInsumo[i.status]}</td>
@@ -117,12 +117,12 @@ export function EstoquePage() {
                     </>
                   )}
                   <button type="button" onClick={() => setHistorico(i)} title="Histórico" aria-label={`Histórico de ${i.nome}`}
-                    className="p-1.5 text-gray-500 hover:text-white hover:bg-[#122216] rounded-md cursor-pointer">
+                    className="p-1.5 text-gray-500 hover:text-titulo hover:bg-realce rounded-md cursor-pointer">
                     <History size={14} />
                   </button>
                   {podeEditar && (
                     <button type="button" onClick={() => setFormulario({ aberto: true, insumo: i })} title="Editar" aria-label={`Editar ${i.nome}`}
-                      className="p-1.5 text-gray-500 hover:text-white hover:bg-[#122216] rounded-md cursor-pointer">
+                      className="p-1.5 text-gray-500 hover:text-titulo hover:bg-realce rounded-md cursor-pointer">
                       <Pencil size={14} />
                     </button>
                   )}
@@ -150,25 +150,25 @@ export function EstoquePage() {
           <Card
             key={card.titulo}
             onClick={card.filtro ? () => setFiltros((f) => ({ ...f, status: f.status === card.filtro ? undefined : card.filtro })) : undefined}
-            className={`p-5 border-l-4 shadow-none ${toneClasses[card.tone].accentBar} ${card.filtro ? 'cursor-pointer hover:bg-[#0C170F]' : ''}`}
+            className={`p-5 border-l-4 shadow-none ${toneClasses[card.tone].accentBar} ${card.filtro ? 'cursor-pointer hover:bg-superficie' : ''}`}
             title={card.filtro ? 'Clique para filtrar' : undefined}
           >
-            <p className="text-xs font-mono text-[#5C8065] mb-1">{card.titulo}</p>
-            <p className="text-3xl font-bold text-white font-mono">{card.valor}</p>
+            <p className="text-xs font-mono text-suave mb-1">{card.titulo}</p>
+            <p className="text-3xl font-bold text-titulo font-mono">{card.valor}</p>
             {card.detalhe && <p className="text-xs font-mono text-yellow-500 mt-1">{card.detalhe}</p>}
           </Card>
         ))}
       </div>
 
       <Card className="p-3 flex flex-wrap items-center gap-3 shadow-none">
-        <Search size={18} className="text-[#5C8065] ml-2" />
+        <Search size={18} className="text-suave ml-2" />
         <input
           type="search"
           value={busca}
           onChange={(e) => setBusca(e.target.value)}
           aria-label="Buscar insumos"
           placeholder="Buscar insumo..."
-          className="bg-transparent border-none text-gray-200 text-sm focus:outline-none flex-1 min-w-40 font-mono placeholder-[#5C8065]"
+          className="bg-transparent border-none text-gray-200 text-sm focus:outline-none flex-1 min-w-40 font-mono placeholder-suave"
         />
         <select aria-label="Filtrar por categoria" className={selectClass} value={filtros.categoria ?? ''}
           onChange={(e) => setFiltros((f) => ({ ...f, categoria: (e.target.value || undefined) as CategoriaInsumo | undefined }))}>
@@ -182,7 +182,7 @@ export function EstoquePage() {
         </select>
         {temFiltro && (
           <button type="button" onClick={() => { setBusca(''); setFiltros({}); }}
-            className="flex items-center gap-1 text-xs font-mono text-[#5C8065] hover:text-white cursor-pointer">
+            className="flex items-center gap-1 text-xs font-mono text-suave hover:text-titulo cursor-pointer">
             <X size={14} /> Limpar
           </button>
         )}

@@ -127,15 +127,15 @@ export function AlertasPage({ onAlteracao }: Props) {
               </div>
               <div className="flex-1 min-w-0">
                 <div className="flex flex-wrap items-center gap-3 mb-1">
-                  <h3 className="text-lg font-bold text-white">{a.titulo}</h3>
-                  <span className={`text-[10px] font-mono px-2 py-0.5 rounded uppercase border bg-[#08100A] ${tone.badge}`}>
+                  <h3 className="text-lg font-bold text-titulo">{a.titulo}</h3>
+                  <span className={`text-[10px] font-mono px-2 py-0.5 rounded uppercase border bg-fundo ${tone.badge}`}>
                     {nomeDaSeveridade[a.severidade]}
                   </span>
-                  <span className="flex items-center gap-1 text-[10px] font-mono text-[#5C8065] uppercase">
+                  <span className="flex items-center gap-1 text-[10px] font-mono text-suave uppercase">
                     {a.origem === 'PREVISAO' ? <><Satellite size={12} /> Previsão Open-Meteo</> : <><PenLine size={12} /> Registrado pela equipe</>}
                   </span>
                 </div>
-                <p className="text-xs font-mono text-[#5C8065] mb-3 flex flex-wrap items-center gap-x-3 gap-y-1">
+                <p className="text-xs font-mono text-suave mb-3 flex flex-wrap items-center gap-x-3 gap-y-1">
                   <span className="flex items-center gap-1">
                     <MapPin size={12} /> {a.todaFazenda ? 'Toda a fazenda' : a.talhoes.map((t) => t.nome).join(', ')}
                   </span>
@@ -145,7 +145,7 @@ export function AlertasPage({ onAlteracao }: Props) {
               </div>
               {podeEditar && ativo && (
                 <button type="button" onClick={() => encerrar(a)} disabled={encerrando === a.id}
-                  className="sm:self-start shrink-0 px-3 py-2 sm:py-1.5 rounded-md text-xs font-mono text-gray-400 border border-[#1A2E20] hover:text-white hover:bg-[#122216] cursor-pointer disabled:opacity-50">
+                  className="sm:self-start shrink-0 px-3 py-2 sm:py-1.5 rounded-md text-xs font-mono text-gray-400 border border-borda hover:text-titulo hover:bg-realce cursor-pointer disabled:opacity-50">
                   {encerrando === a.id ? 'Encerrando...' : 'Encerrar'}
                 </button>
               )}
@@ -179,12 +179,12 @@ export function AlertasPage({ onAlteracao }: Props) {
         {ABAS.map((a) => (
           <button key={a.id} type="button" role="tab" aria-selected={aba === a.id} onClick={() => setAba(a.id)}
             className={`px-4 py-2 rounded-lg text-sm font-mono border cursor-pointer transition-colors ${
-              aba === a.id ? 'bg-[#122216] border-[#1A3320] text-green-400' : 'border-transparent text-gray-400 hover:text-gray-200'
+              aba === a.id ? 'bg-realce border-borda-forte text-green-400' : 'border-transparent text-gray-400 hover:text-gray-200'
             }`}>
             {a.rotulo}
           </button>
         ))}
-        <span className="ml-auto text-[11px] font-mono text-[#5C8065] hidden md:block">
+        <span className="ml-auto text-[11px] font-mono text-suave hidden md:block">
           RN09: geada &lt; 2 °C · chuva &gt; 50 mm/24 h · rajadas &gt; 40 km/h
         </span>
       </div>

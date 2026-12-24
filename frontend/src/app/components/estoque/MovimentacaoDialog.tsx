@@ -57,13 +57,13 @@ export function MovimentacaoDialog({ insumo, tipo, onFechar, onRegistrado }: Pro
 
   return (
     <Dialog open onOpenChange={(abrir) => !abrir && !isSubmitting && onFechar()}>
-      <DialogContent className="bg-[#0C170F] border-[#1A2E20] text-gray-200 sm:max-w-md">
+      <DialogContent className="bg-superficie border-borda text-gray-200 sm:max-w-md">
         <DialogHeader>
-          <DialogTitle className="text-white text-xl flex items-center gap-2">
+          <DialogTitle className="text-titulo text-xl flex items-center gap-2">
             {entrada ? <ArrowDownToLine className="text-green-500" size={20} /> : <ArrowUpFromLine className="text-yellow-500" size={20} />}
             {entrada ? 'Entrada de estoque' : 'Saída de estoque'}
           </DialogTitle>
-          <DialogDescription className="text-[#5C8065] font-mono text-xs">
+          <DialogDescription className="text-suave font-mono text-xs">
             {insumo.nome} — saldo atual: {formatarNumero(insumo.quantidade)} {insumo.unidade}
           </DialogDescription>
         </DialogHeader>
@@ -89,7 +89,7 @@ export function MovimentacaoDialog({ insumo, tipo, onFechar, onRegistrado }: Pro
           </div>
 
           {saldoPrevisto !== null && (
-            <p className={`text-xs font-mono ${saldoPrevisto < 0 ? 'text-red-400' : 'text-[#5C8065]'}`}>
+            <p className={`text-xs font-mono ${saldoPrevisto < 0 ? 'text-red-400' : 'text-suave'}`}>
               Saldo após a operação: {formatarNumero(saldoPrevisto)} {insumo.unidade}
               {entrada && Number.isFinite(lerNumero(watch('custoUnitario') ?? ''))
                 ? ` · total da compra ${formatarMoeda(quantidade * lerNumero(watch('custoUnitario')))}`

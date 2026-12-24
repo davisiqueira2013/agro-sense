@@ -7,7 +7,7 @@ export function PrimaryButton({ icone, children, className = '', ...props }: But
   return (
     <button
       type="button"
-      className={`flex items-center gap-2 px-4 py-2 bg-[#4CAF50] hover:bg-[#43A047] text-white rounded-lg text-sm font-medium transition-colors cursor-pointer shadow disabled:opacity-60 disabled:cursor-not-allowed ${className}`}
+      className={`flex items-center gap-2 px-4 py-2 bg-primario hover:bg-primario-forte text-sobre-cor rounded-lg text-sm font-medium transition-colors cursor-pointer shadow disabled:opacity-60 disabled:cursor-not-allowed ${className}`}
       {...props}
     >
       {icone}
@@ -21,7 +21,7 @@ export function SecondaryButton({ icone, children, className = '', ...props }: B
   return (
     <button
       type="button"
-      className={`flex items-center gap-2 px-4 py-2 bg-[#0C170F] border border-[#1A2E20] rounded-lg text-sm text-gray-300 hover:bg-[#122216] transition-colors cursor-pointer font-mono ${className}`}
+      className={`flex items-center gap-2 px-4 py-2 bg-superficie border border-borda rounded-lg text-sm text-gray-300 hover:bg-realce transition-colors cursor-pointer font-mono ${className}`}
       {...props}
     >
       {icone}

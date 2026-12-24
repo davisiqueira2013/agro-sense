@@ -95,28 +95,28 @@ export function RelatoriosPage() {
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {relatorios.map((r) => (
-            <Card key={r.id} className="p-4 sm:p-5 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 hover:border-[#5C8065] transition-colors">
+            <Card key={r.id} className="p-4 sm:p-5 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 hover:border-suave transition-colors">
               <div className="flex items-center gap-4 min-w-0">
-                <div className="p-3 bg-[#122216] border border-[#1A2E20] rounded-lg text-green-500 shrink-0">
+                <div className="p-3 bg-realce border border-borda rounded-lg text-green-500 shrink-0">
                   <FileText size={24} />
                 </div>
                 <div className="min-w-0">
-                  <h3 className="font-bold text-white">{TIPOS_RELATORIO.find((t) => t.valor === r.tipo)?.nome ?? r.tipo}</h3>
+                  <h3 className="font-bold text-titulo">{TIPOS_RELATORIO.find((t) => t.valor === r.tipo)?.nome ?? r.tipo}</h3>
                   <p className="text-xs font-mono text-gray-400">
                     {formatarData(r.periodoInicio)} a {formatarData(r.periodoFim)}
                   </p>
-                  <p className="text-xs font-mono text-[#5C8065]">
+                  <p className="text-xs font-mono text-suave">
                     Gerado em {formatarDataHora(r.geradoEm)} por {r.geradoPor.nome} • {tamanho(r.tamanhoBytes)}
                   </p>
                 </div>
               </div>
-              <div className="flex items-center justify-end gap-1 shrink-0 max-sm:border-t max-sm:border-[#1A2E20] max-sm:pt-2">
+              <div className="flex items-center justify-end gap-1 shrink-0 max-sm:border-t max-sm:border-borda max-sm:pt-2">
                 <button
                   type="button"
                   aria-label={`Baixar ${r.titulo}`}
                   onClick={() => baixar(r)}
                   disabled={baixando === r.id}
-                  className="p-2 text-gray-400 hover:text-white hover:bg-[#122216] rounded-lg transition-colors cursor-pointer disabled:opacity-60"
+                  className="p-2 text-gray-400 hover:text-titulo hover:bg-realce rounded-lg transition-colors cursor-pointer disabled:opacity-60"
                 >
                   {baixando === r.id ? <Loader2 size={20} className="animate-spin" /> : <Download size={20} />}
                 </button>
@@ -125,7 +125,7 @@ export function RelatoriosPage() {
                     type="button"
                     aria-label={`Excluir ${r.titulo}`}
                     onClick={() => setParaExcluir(r)}
-                    className="p-2 text-gray-500 hover:text-red-400 hover:bg-[#122216] rounded-lg transition-colors cursor-pointer"
+                    className="p-2 text-gray-500 hover:text-red-400 hover:bg-realce rounded-lg transition-colors cursor-pointer"
                   >
                     <Trash2 size={18} />
                   </button>

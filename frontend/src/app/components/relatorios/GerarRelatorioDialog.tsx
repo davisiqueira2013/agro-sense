@@ -45,12 +45,12 @@ export function GerarRelatorioDialog({ aberto, onFechar, onGerado }: Props) {
 
   return (
     <Dialog open onOpenChange={(abrir) => !abrir && !isSubmitting && onFechar()}>
-      <DialogContent className="bg-[#0C170F] border-[#1A2E20] text-gray-200 sm:max-w-md">
+      <DialogContent className="bg-superficie border-borda text-gray-200 sm:max-w-md">
         <DialogHeader>
-          <DialogTitle className="text-white text-xl flex items-center gap-2">
+          <DialogTitle className="text-titulo text-xl flex items-center gap-2">
             <FilePlus className="text-green-500" size={20} /> Gerar relatório
           </DialogTitle>
-          <DialogDescription className="text-[#5C8065] font-mono text-xs">
+          <DialogDescription className="text-suave font-mono text-xs">
             O PDF é montado no servidor com os dados do período escolhido.
           </DialogDescription>
         </DialogHeader>
@@ -61,7 +61,7 @@ export function GerarRelatorioDialog({ aberto, onFechar, onGerado }: Props) {
             <select id="tipo" className={`${inputClass} cursor-pointer`} {...register('tipo', { required: 'Escolha o tipo' })}>
               {TIPOS_RELATORIO.map((t) => <option key={t.valor} value={t.valor}>{t.nome}</option>)}
             </select>
-            {tipoEscolhido && <p className="text-xs font-mono text-[#5C8065] mt-1">{tipoEscolhido.descricao}</p>}
+            {tipoEscolhido && <p className="text-xs font-mono text-suave mt-1">{tipoEscolhido.descricao}</p>}
             <ErroCampo mensagem={errors.tipo?.message} />
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

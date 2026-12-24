@@ -96,7 +96,7 @@ export function DashboardPage({ onVerAlertas, onVerAtividades }: DashboardPagePr
         <button
           type="button"
           onClick={onVerAtividades}
-          className="w-full text-left flex flex-wrap items-center gap-x-4 gap-y-1 px-4 py-3 rounded-xl border border-[#1A2E20] bg-[#0A140D] hover:border-[#5C8065] cursor-pointer font-mono text-sm"
+          className="w-full text-left flex flex-wrap items-center gap-x-4 gap-y-1 px-4 py-3 rounded-xl border border-borda bg-superficie hover:border-suave cursor-pointer font-mono text-sm"
         >
           {atrasadas > 0 && (
             <span className="flex items-center gap-2 text-red-400">
@@ -106,7 +106,7 @@ export function DashboardPage({ onVerAlertas, onVerAtividades }: DashboardPagePr
           {resumo.atividades.hoje > 0 && (
             <span className="text-yellow-500">{plural(resumo.atividades.hoje, 'atividade prevista para hoje', 'atividades previstas para hoje')}</span>
           )}
-          <span className="sm:ml-auto text-xs text-[#5C8065]">Ver atividades →</span>
+          <span className="sm:ml-auto text-xs text-suave">Ver atividades →</span>
         </button>
       )}
 
@@ -118,11 +118,11 @@ export function DashboardPage({ onVerAlertas, onVerAtividades }: DashboardPagePr
           return (
             <Card key={card.titulo} className="p-6 flex flex-col justify-between h-40">
               <div className="flex justify-between items-start gap-2">
-                <span className="text-xs font-mono text-[#5C8065] tracking-widest uppercase">{card.titulo}</span>
+                <span className="text-xs font-mono text-suave tracking-widest uppercase">{card.titulo}</span>
                 <div className={`p-2 rounded-lg border ${tone.iconBox}`}>{card.icone}</div>
               </div>
               <div>
-                <div className="text-3xl font-bold text-white mb-1 font-mono whitespace-nowrap">{card.valor}</div>
+                <div className="text-3xl font-bold text-titulo mb-1 font-mono whitespace-nowrap">{card.valor}</div>
                 <div className={`text-xs font-mono ${tone.text}`}>{card.detalhe}</div>
               </div>
             </Card>
@@ -133,30 +133,30 @@ export function DashboardPage({ onVerAlertas, onVerAtividades }: DashboardPagePr
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <Card className="lg:col-span-2 p-6">
           <div className="mb-4">
-            <h2 className="text-lg font-bold text-white mb-1">Custos por Categoria</h2>
-            <p className="text-sm text-[#5C8065] font-mono">Compras de insumos nos últimos 6 meses</p>
+            <h2 className="text-lg font-bold text-titulo mb-1">Custos por Categoria</h2>
+            <p className="text-sm text-suave font-mono">Compras de insumos nos últimos 6 meses</p>
           </div>
-          {resumo ? <GraficoCustos dados={custos} /> : <div className="h-56 animate-pulse bg-[#08100A] rounded-lg" />}
+          {resumo ? <GraficoCustos dados={custos} /> : <div className="h-56 animate-pulse bg-fundo rounded-lg" />}
         </Card>
 
         <Card className="p-6">
           <div className="flex justify-between items-center mb-6">
-            <h2 className="text-lg font-bold text-white">Alertas Rápidos</h2>
-            <button type="button" onClick={onVerAlertas} className="text-xs font-mono text-[#5C8065] hover:text-green-500 cursor-pointer">
+            <h2 className="text-lg font-bold text-titulo">Alertas Rápidos</h2>
+            <button type="button" onClick={onVerAlertas} className="text-xs font-mono text-suave hover:text-green-500 cursor-pointer">
               Ver todos
             </button>
           </div>
           <div className="space-y-3">
             {resumo?.alertasRapidos.length === 0 && (
-              <p className="text-sm font-mono text-[#5C8065]">Nenhum alerta climático ativo.</p>
+              <p className="text-sm font-mono text-suave">Nenhum alerta climático ativo.</p>
             )}
             {resumo?.alertasRapidos.map((alerta) => (
-              <div key={alerta.id} className="p-3 bg-[#08100A] border border-[#1A2E20] rounded-lg">
+              <div key={alerta.id} className="p-3 bg-fundo border border-borda rounded-lg">
                 <div className={`flex items-center gap-2 text-xs font-mono mb-1 ${toneClasses[toneDaSeveridade[alerta.severidade]].text}`}>
                   {iconeDaSeveridade[alerta.severidade]} {alerta.titulo}
-                  <span className="ml-auto text-[10px] uppercase opacity-80">{nomeDaSeveridade[alerta.severidade]}</span>
+                  <span className="ml-auto text-[10px] uppercase">{nomeDaSeveridade[alerta.severidade]}</span>
                 </div>
-                <p className="text-xs text-[#5C8065] font-mono">
+                <p className="text-xs text-suave font-mono">
                   {alerta.todaFazenda ? 'Toda a fazenda' : alerta.talhoes.join(', ')}
                 </p>
               </div>

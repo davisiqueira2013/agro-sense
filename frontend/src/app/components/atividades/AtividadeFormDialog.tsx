@@ -36,8 +36,8 @@ type Props = {
 };
 
 const inputClass =
-  'w-full bg-[#08100A] border border-[#1A2E20] text-gray-200 text-sm rounded-lg p-2.5 focus:outline-none focus:border-green-500 transition-colors font-mono placeholder-[#3E5A45] [color-scheme:dark]';
-const labelClass = 'block text-xs font-mono text-[#5C8065] mb-1.5 uppercase tracking-wider';
+  'w-full bg-fundo border border-borda text-gray-200 text-sm rounded-lg p-2.5 focus:outline-none focus:border-green-500 transition-colors font-mono placeholder-dica';
+const labelClass = 'block text-xs font-mono text-suave mb-1.5 uppercase tracking-wider';
 
 export function AtividadeFormDialog({ aberto, atividade, talhoes, responsaveis, onFechar, onSalvo }: Props) {
   const {
@@ -93,10 +93,10 @@ export function AtividadeFormDialog({ aberto, atividade, talhoes, responsaveis, 
 
   return (
     <Dialog open={aberto} onOpenChange={(abrir) => !abrir && !isSubmitting && onFechar()}>
-      <DialogContent className="bg-[#0C170F] border-[#1A2E20] text-gray-200 sm:max-w-xl">
+      <DialogContent className="bg-superficie border-borda text-gray-200 sm:max-w-xl">
         <DialogHeader>
-          <DialogTitle className="text-white text-xl">{atividade ? 'Editar atividade' : 'Nova atividade'}</DialogTitle>
-          <DialogDescription className="text-[#5C8065] font-mono text-xs">
+          <DialogTitle className="text-titulo text-xl">{atividade ? 'Editar atividade' : 'Nova atividade'}</DialogTitle>
+          <DialogDescription className="text-suave font-mono text-xs">
             {atividade ? 'Altere os dados da operação e salve.' : 'Agende uma operação de campo para um talhão.'}
           </DialogDescription>
         </DialogHeader>
@@ -152,7 +152,7 @@ export function AtividadeFormDialog({ aberto, atividade, talhoes, responsaveis, 
           </div>
 
           {tipo === 'PULVERIZACAO' && !erroGeral && (
-            <p className="flex items-center gap-2 text-[11px] font-mono text-[#5C8065]">
+            <p className="flex items-center gap-2 text-[11px] font-mono text-suave">
               <Wind size={14} /> Pulverizações não podem ser agendadas em talhões com alerta de vento forte na data (RN05).
             </p>
           )}
@@ -169,14 +169,14 @@ export function AtividadeFormDialog({ aberto, atividade, talhoes, responsaveis, 
               type="button"
               onClick={onFechar}
               disabled={isSubmitting}
-              className="px-4 py-2 bg-[#08100A] border border-[#1A2E20] rounded-lg text-sm text-gray-300 hover:bg-[#122216] cursor-pointer font-mono"
+              className="px-4 py-2 bg-fundo border border-borda rounded-lg text-sm text-gray-300 hover:bg-realce cursor-pointer font-mono"
             >
               Cancelar
             </button>
             <button
               type="submit"
               disabled={isSubmitting}
-              className="flex items-center gap-2 px-4 py-2 bg-[#4CAF50] hover:bg-[#43A047] text-white rounded-lg text-sm font-medium cursor-pointer disabled:opacity-70"
+              className="flex items-center gap-2 px-4 py-2 bg-primario hover:bg-primario-forte text-sobre-cor rounded-lg text-sm font-medium cursor-pointer disabled:opacity-70"
             >
               {isSubmitting && <Loader2 size={16} className="animate-spin" />}
               {atividade ? 'Salvar alterações' : 'Agendar atividade'}
