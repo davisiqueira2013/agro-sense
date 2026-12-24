@@ -72,7 +72,7 @@ export function RegistroFormDialog({ aberto, registro, talhoes, onFechar, onSalv
         <DialogHeader>
           <DialogTitle className="text-titulo text-xl">{registro ? 'Editar registro' : 'Novo registro'}</DialogTitle>
           <DialogDescription className="text-suave font-mono text-xs">
-            {registro ? `Registro de ${registro.autor.nome}.` : 'O registro fica assinado com o seu nome (RN10).'}
+            {registro ? `Registro de ${registro.autor.nome}.` : 'O registro fica assinado com o seu nome.'}
           </DialogDescription>
         </DialogHeader>
 

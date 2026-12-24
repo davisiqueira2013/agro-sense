@@ -76,7 +76,7 @@ export function NovoAlertaDialog({ aberto, talhoes, onFechar, onCriado }: Props)
         <DialogHeader>
           <DialogTitle className="text-titulo text-xl">Novo alerta</DialogTitle>
           <DialogDescription className="text-suave font-mono text-xs">
-            Registre um risco observado pela equipe. Alertas de vento forte bloqueiam pulverizações (RN05).
+            Registre um risco observado pela equipe. Alertas de vento forte bloqueiam pulverizações.
           </DialogDescription>
         </DialogHeader>
 

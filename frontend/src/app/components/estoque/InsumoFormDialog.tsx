@@ -75,7 +75,7 @@ export function InsumoFormDialog({ aberto, insumo, onFechar, onSalvo }: Props) {
           <DialogTitle className="text-titulo text-xl">{insumo ? `Editar ${insumo.nome}` : 'Novo insumo'}</DialogTitle>
           <DialogDescription className="text-suave font-mono text-xs">
             {insumo
-              ? 'A quantidade em estoque só muda por entrada ou saída (RN06).'
+              ? 'A quantidade em estoque só muda por entrada ou saída.'
               : 'Cadastre o insumo. A quantidade inicial é registrada como uma entrada.'}
           </DialogDescription>
         </DialogHeader>

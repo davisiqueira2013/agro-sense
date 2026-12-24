@@ -154,7 +154,7 @@ export function DashboardPage({ onVerAlertas, onVerAtividades }: DashboardPagePr
               <div key={alerta.id} className="p-3 bg-fundo border border-borda rounded-lg">
                 <div className={`flex items-center gap-2 text-xs font-mono mb-1 ${toneClasses[toneDaSeveridade[alerta.severidade]].text}`}>
                   {iconeDaSeveridade[alerta.severidade]} {alerta.titulo}
-                  <span className="ml-auto text-[10px] uppercase">{nomeDaSeveridade[alerta.severidade]}</span>
+                  <span className="ml-auto text-xs uppercase">{nomeDaSeveridade[alerta.severidade]}</span>
                 </div>
                 <p className="text-xs text-suave font-mono">
                   {alerta.todaFazenda ? 'Toda a fazenda' : alerta.talhoes.join(', ')}

@@ -15,7 +15,7 @@ const MODO_CARTAO = [
   'max-md:[&_tbody]:block max-md:[&_tbody]:space-y-3 max-md:[&_tbody]:divide-y-0',
   'max-md:[&_tr]:block max-md:[&_tr]:rounded-lg max-md:[&_tr]:border max-md:[&_tr]:border-borda max-md:[&_tr]:bg-fundo max-md:[&_tr]:px-4 max-md:[&_tr]:py-2',
   'max-md:[&_td]:flex max-md:[&_td]:items-start max-md:[&_td]:justify-between max-md:[&_td]:gap-4 max-md:[&_td]:py-1.5 max-md:[&_td]:pr-0 max-md:[&_td]:text-right',
-  'max-md:[&_td]:before:content-[attr(data-label)] max-md:[&_td]:before:text-[11px] max-md:[&_td]:before:text-suave max-md:[&_td]:before:uppercase max-md:[&_td]:before:text-left max-md:[&_td]:before:shrink-0',
+  'max-md:[&_td]:before:content-[attr(data-label)] max-md:[&_td]:before:text-xs max-md:[&_td]:before:text-suave max-md:[&_td]:before:uppercase max-md:[&_td]:before:text-left max-md:[&_td]:before:shrink-0',
   'max-md:[&_td:not([data-label])]:before:content-none max-md:[&_td:not([data-label])]:justify-end',
 ].join(' ');
 

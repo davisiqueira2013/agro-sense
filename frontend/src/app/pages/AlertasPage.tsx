@@ -128,10 +128,10 @@ export function AlertasPage({ onAlteracao }: Props) {
               <div className="flex-1 min-w-0">
                 <div className="flex flex-wrap items-center gap-3 mb-1">
                   <h3 className="text-lg font-bold text-titulo">{a.titulo}</h3>
-                  <span className={`text-[10px] font-mono px-2 py-0.5 rounded uppercase border bg-fundo ${tone.badge}`}>
+                  <span className={`text-xs font-mono px-2 py-0.5 rounded uppercase border bg-fundo ${tone.badge}`}>
                     {nomeDaSeveridade[a.severidade]}
                   </span>
-                  <span className="flex items-center gap-1 text-[10px] font-mono text-suave uppercase">
+                  <span className="flex items-center gap-1 text-xs font-mono text-suave uppercase">
                     {a.origem === 'PREVISAO' ? <><Satellite size={12} /> Previsão Open-Meteo</> : <><PenLine size={12} /> Registrado pela equipe</>}
                   </span>
                 </div>
@@ -184,8 +184,8 @@ export function AlertasPage({ onAlteracao }: Props) {
             {a.rotulo}
           </button>
         ))}
-        <span className="ml-auto text-[11px] font-mono text-suave hidden md:block">
-          RN09: geada &lt; 2 °C · chuva &gt; 50 mm/24 h · rajadas &gt; 40 km/h
+        <span className="ml-auto text-xs font-mono text-suave hidden md:block">
+          Limites dos alertas: geada abaixo de 2 °C, chuva acima de 50 mm em 24 h, rajadas acima de 40 km/h
         </span>
       </div>
 
