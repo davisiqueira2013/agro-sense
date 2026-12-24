@@ -10,5 +10,13 @@ export default defineConfig({
     fileParallelism: false,
     testTimeout: 20_000,
     hookTimeout: 60_000,
+    // npm run test:cobertura. Ficam fora da conta: cliente do Prisma (gerado), server.ts (abre a porta) e a especificação OpenAPI (dados).
+    coverage: {
+      provider: 'v8',
+      include: ['src/**/*.ts'],
+      exclude: ['src/generated/**', 'src/server.ts', 'src/types/**', 'src/docs/**'],
+      reporter: ['text', 'json-summary'],
+      thresholds: { lines: 90, functions: 90, branches: 80 },
+    },
   },
 });

@@ -16,7 +16,7 @@ function appComLimite(opcoes: { maxPorConta?: number; maxPorIp?: number } = {}) 
 }
 
 describe('Segurança — limite de tentativas de login', () => {
-  it('CT-60 após 3 senhas erradas a conta é bloqueada com 429, mesmo com a senha certa', async () => {
+  it('CT-62 após 3 senhas erradas a conta é bloqueada com 429, mesmo com a senha certa', async () => {
     const { login } = appComLimite();
     for (let i = 0; i < 3; i++) await login(USUARIOS.admin, 'errada').expect(401);
 
@@ -26,7 +26,7 @@ describe('Segurança — limite de tentativas de login', () => {
     expect(Number(r.headers['retry-after'])).toBeGreaterThan(0);
   });
 
-  it('CT-61 o bloqueio termina quando a janela de tempo passa', async () => {
+  it('CT-63 o bloqueio termina quando a janela de tempo passa', async () => {
     const { login, avancarMinutos } = appComLimite();
     for (let i = 0; i < 3; i++) await login(USUARIOS.admin, 'errada').expect(401);
     await login(USUARIOS.admin, SENHA).expect(429);
@@ -35,7 +35,7 @@ describe('Segurança — limite de tentativas de login', () => {
     await login(USUARIOS.admin, SENHA).expect(200);
   });
 
-  it('CT-62 login certo zera o contador e o bloqueio de uma conta não afeta outra', async () => {
+  it('CT-64 login certo zera o contador e o bloqueio de uma conta não afeta outra', async () => {
     const { login } = appComLimite();
     await login(USUARIOS.admin, 'errada').expect(401);
     await login(USUARIOS.admin, 'errada').expect(401);
@@ -49,7 +49,7 @@ describe('Segurança — limite de tentativas de login', () => {
     await login(USUARIOS.admin, SENHA).expect(200);
   });
 
-  it('CT-63 o mesmo IP testando muitos e-mails diferentes também é bloqueado', async () => {
+  it('CT-65 o mesmo IP testando muitos e-mails diferentes também é bloqueado', async () => {
     const { login } = appComLimite({ maxPorConta: 100, maxPorIp: 5 });
     for (let i = 0; i < 5; i++) await login(`tentativa${i}@exemplo.com`, 'qualquer').expect(401);
     const r = await login(USUARIOS.carlos, SENHA);

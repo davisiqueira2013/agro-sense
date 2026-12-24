@@ -1,6 +1,7 @@
 import type { Prisma, Severidade, TipoAlerta } from '../../generated/prisma/client.js';
 import { AppError } from '../../lib/AppError.js';
 import { prisma } from '../../lib/prisma.js';
+import { travar } from '../../lib/trava.js';
 import { limitesDoDia } from '../../lib/validacao.js';
 import type { CriarAlerta } from './alertas.schema.js';
 import { consultarPrevisao } from './clima.service.js';
@@ -164,36 +165,43 @@ export async function sincronizar() {
 
   const resumo = { criados: 0, atualizados: 0, encerrados: 0 };
 
-  for (const tipo of Object.keys(riscos) as TipoAlerta[]) {
-    const lista = riscos[tipo];
-    const existente = await prisma.alertaClimatico.findFirst({ where: { tipo, origem: 'PREVISAO', ...filtroAlertaAtivo(agora) } });
+  // Uma sincronização de cada vez: sem a trava, duas pessoas atualizando a previsão juntas
+  // não veriam o alerta uma da outra e criariam alertas repetidos. As consultas ao Open-Meteo
+  // ficam fora da transação, para a trava durar só o tempo da gravação.
+  await prisma.$transaction(async (tx) => {
+    await travar(tx, 'ALERTAS_DA_PREVISAO');
 
-    if (lista.length === 0) {
-      if (existente) {
-        await prisma.alertaClimatico.update({ where: { id: existente.id }, data: { ativo: false, fim: agora } });
-        resumo.encerrados += 1;
+    for (const tipo of Object.keys(riscos) as TipoAlerta[]) {
+      const lista = riscos[tipo];
+      const existente = await tx.alertaClimatico.findFirst({ where: { tipo, origem: 'PREVISAO', ...filtroAlertaAtivo(agora) } });
+
+      if (lista.length === 0) {
+        if (existente) {
+          await tx.alertaClimatico.update({ where: { id: existente.id }, data: { ativo: false, fim: agora } });
+          resumo.encerrados += 1;
+        }
+        continue;
       }
-      continue;
-    }
 
-    const dias = lista.map((r) => r.dia.getTime());
-    const talhaoIds = [...new Set(lista.map((r) => r.talhaoId))].map((id) => ({ id }));
-    const dados = {
-      severidade: PADRAO_POR_TIPO[tipo].severidade,
-      titulo: PADRAO_POR_TIPO[tipo].titulo,
-      descricao: `${explicacao[tipo]}. ${[...new Set(lista.map((r) => r.texto))].join('; ')}.`,
-      inicio: limitesDoDia(new Date(Math.min(...dias))).inicio,
-      fim: limitesDoDia(new Date(Math.max(...dias))).fim,
-    };
+      const dias = lista.map((r) => r.dia.getTime());
+      const talhaoIds = [...new Set(lista.map((r) => r.talhaoId))].map((id) => ({ id }));
+      const dados = {
+        severidade: PADRAO_POR_TIPO[tipo].severidade,
+        titulo: PADRAO_POR_TIPO[tipo].titulo,
+        descricao: `${explicacao[tipo]}. ${[...new Set(lista.map((r) => r.texto))].join('; ')}.`,
+        inicio: limitesDoDia(new Date(Math.min(...dias))).inicio,
+        fim: limitesDoDia(new Date(Math.max(...dias))).fim,
+      };
 
-    if (existente) {
-      await prisma.alertaClimatico.update({ where: { id: existente.id }, data: { ...dados, talhoes: { set: talhaoIds } } });
-      resumo.atualizados += 1;
-    } else {
-      await prisma.alertaClimatico.create({ data: { ...dados, tipo, origem: 'PREVISAO', talhoes: { connect: talhaoIds } } });
-      resumo.criados += 1;
+      if (existente) {
+        await tx.alertaClimatico.update({ where: { id: existente.id }, data: { ...dados, talhoes: { set: talhaoIds } } });
+        resumo.atualizados += 1;
+      } else {
+        await tx.alertaClimatico.create({ data: { ...dados, tipo, origem: 'PREVISAO', talhoes: { connect: talhaoIds } } });
+        resumo.criados += 1;
+      }
     }
-  }
+  });
 
   return {
     consultadoEm: agora.toISOString(),

@@ -527,6 +527,7 @@ export const openapi = {
             categoria: { type: 'string', enum: ['PRAGAS', 'SOLO', 'CLIMA', 'DOENCAS', 'GERAL'], default: 'GERAL' },
             talhaoId: { type: 'integer', nullable: true },
             data: { type: 'string', format: 'date', description: 'Padrão: agora' },
+            chaveCliente: { type: 'string', format: 'uuid', description: 'Gerada no aparelho para registros feitos sem internet; repetir o envio não duplica' },
           } } } } },
         responses: { '201': { description: 'Registro criado' }, '400': { description: 'Dados inválidos', content: { 'application/json': { schema: { $ref: '#/components/schemas/Erro' } } } }, '422': { description: 'Talhão inexistente', content: { 'application/json': { schema: { $ref: '#/components/schemas/Erro' } } } } },
       },

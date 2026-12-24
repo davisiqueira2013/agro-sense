@@ -2,6 +2,7 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 import cors from 'cors';
 import express from 'express';
+import helmet from 'helmet';
 import swaggerUi from 'swagger-ui-express';
 import { openapi } from './docs/openapi.js';
 import { prisma } from './lib/prisma.js';
@@ -31,6 +32,11 @@ export function criarApp(opcoes: OpcoesApp = {}) {
     const valor = Number(process.env.TRUST_PROXY);
     app.set('trust proxy', Number.isFinite(valor) ? valor : process.env.TRUST_PROXY);
   }
+
+  // Cabeçalhos de segurança: o navegador só executa scripts do próprio site (CSP),
+  // não abre o sistema dentro de outra página e não tenta adivinhar o tipo dos arquivos.
+  // upgradeInsecureRequests fica desligado para o ambiente local, que usa http.
+  app.use(helmet({ contentSecurityPolicy: { directives: { upgradeInsecureRequests: null } } }));
 
   // CORS_ORIGIN aceita uma ou mais origens separadas por vírgula.
   // Um host sem protocolo (ex.: agro-sense.onrender.com) vira https://host.
