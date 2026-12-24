@@ -12,6 +12,14 @@ export default mergeConfig(
       include: ['src/**/*.test.{ts,tsx}'],
       css: false,
       restoreMocks: true,
+      // npm run test:cobertura. Ficam fora da conta: tipos, ponto de entrada e os componentes do shadcn/ui.
+      coverage: {
+        provider: 'v8',
+        include: ['src/**/*.{ts,tsx}'],
+        exclude: ['src/test/**', 'src/**/*.test.{ts,tsx}', 'src/main.tsx', 'src/app/types.ts', 'src/vite-env.d.ts', 'src/app/components/ui/**'],
+        reporter: ['text', 'json-summary'],
+        thresholds: { lines: 75 },
+      },
     },
   }),
 );

@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react';
 import type { UsuarioLogado } from '../app/types';
 import { EVENTO_SESSAO_EXPIRADA, tokenStorage } from '../services/api';
+import { apagarCopias, guardarCopia } from '../services/offline';
 import { authService } from '../services/authService';
 
 type AuthContextValor = {
@@ -28,7 +29,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     authService
       .me()
       .then(setUsuario)
-      .catch(() => tokenStorage.apagar())
+      // Token recusado: o cliente HTTP já o apagou. Sem conexão: o token fica para a próxima tentativa.
+      .catch(() => undefined)
       .finally(() => setCarregando(false));
   }, []);
 
@@ -46,12 +48,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const login = useCallback(async (email: string, senha: string) => {
     const resposta = await authService.login(email, senha);
     tokenStorage.salvar(resposta.token);
+    // Permite recarregar a página sem internet logo depois do login.
+    guardarCopia('/auth/me', resposta.usuario);
     setAviso('');
     setUsuario(resposta.usuario);
   }, []);
 
   const logout = useCallback(() => {
     tokenStorage.apagar();
+    apagarCopias();
     setUsuario(null);
   }, []);
 

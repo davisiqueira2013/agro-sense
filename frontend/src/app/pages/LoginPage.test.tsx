@@ -15,7 +15,7 @@ async function preencherLogin(email: string, senha: string) {
 }
 
 describe('Tela de login e sessão (RN01)', () => {
-  it('valida campos vazios e e-mail inválido antes de chamar a API', async () => {
+  it('CTI-01 valida campos vazios e e-mail inválido antes de chamar a API', async () => {
     const { chamadas } = simularApi({});
     abrirSistema();
 
@@ -27,14 +27,14 @@ describe('Tela de login e sessão (RN01)', () => {
     expect(chamadas).toHaveLength(0);
   });
 
-  it('mostra a mensagem da API quando a senha está errada', async () => {
+  it('CTI-02 mostra a mensagem da API quando a senha está errada', async () => {
     simularApi({ 'POST /auth/login': { status: 401, corpo: { erro: 'E-mail ou senha inválidos', codigo: 'CREDENCIAIS_INVALIDAS' } } });
     abrirSistema();
     await preencherLogin(usuarios.admin.email, 'errada');
     expect(await screen.findByRole('alert')).toHaveTextContent('E-mail ou senha inválidos');
   });
 
-  it('mostra o bloqueio por excesso de tentativas (429)', async () => {
+  it('CTI-03 mostra o bloqueio por excesso de tentativas (429)', async () => {
     simularApi({
       'POST /auth/login': { status: 429, corpo: { erro: 'Muitas tentativas de login. Tente novamente em 15 minutos', codigo: 'MUITAS_TENTATIVAS' } },
     });
@@ -43,7 +43,7 @@ describe('Tela de login e sessão (RN01)', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent('Muitas tentativas de login');
   });
 
-  it('login certo abre o Dashboard, salva o token e mostra o menu do perfil', async () => {
+  it('CTI-04 login certo abre o Dashboard, salva o token e mostra o menu do perfil', async () => {
     const { chamadas } = simularApi({ ...rotasBasicas(usuarios.admin), 'POST /auth/login': { token: 'token-novo', usuario: usuarios.admin } });
     abrirSistema();
     await preencherLogin(` ${usuarios.admin.email} `, 'agrosense123');
@@ -55,7 +55,7 @@ describe('Tela de login e sessão (RN01)', () => {
     expect(within(menu).getByText('Usuários')).toBeInTheDocument();
   });
 
-  it('LEITOR não vê o menu Usuários', async () => {
+  it('CTI-05 LEITOR não vê o menu Usuários', async () => {
     comSessao();
     simularApi(rotasBasicas(usuarios.leitor));
     abrirSistema();
@@ -64,7 +64,7 @@ describe('Tela de login e sessão (RN01)', () => {
     expect(within(menu).queryByText('Usuários')).not.toBeInTheDocument();
   });
 
-  it('token salvo que a API recusa volta para a tela de login', async () => {
+  it('CTI-06 token salvo que a API recusa volta para a tela de login', async () => {
     comSessao();
     simularApi({ 'GET /auth/me': { status: 401, corpo: { erro: 'Token inválido', codigo: 'TOKEN_INVALIDO' } } });
     abrirSistema();
@@ -72,7 +72,7 @@ describe('Tela de login e sessão (RN01)', () => {
     expect(localStorage.getItem('agrosense:token')).toBeNull();
   });
 
-  it('Sair encerra a sessão', async () => {
+  it('CTI-07 Sair encerra a sessão', async () => {
     comSessao();
     simularApi(rotasBasicas(usuarios.tecnico));
     abrirSistema();

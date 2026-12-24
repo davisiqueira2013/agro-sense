@@ -35,7 +35,7 @@ O `JWT_SECRET` é gerado pelo Render e a `DATABASE_URL` vem do banco criado pelo
 
 ## Depois de publicado
 
-- **Atualizações:** cada merge na `main` gera um novo deploy automático.
+- **Atualizações:** com a conta do GitHub conectada ao Render, cada merge na `main` gera um novo deploy. Se o Blueprint foi criado pela URL pública do repositório, o deploy é manual: **Manual Deploy → Deploy latest commit**.
 - **Documentação da API:** `https://<endereço>/api/docs`.
 - **Primeiro acesso lento:** no plano gratuito o serviço "dorme" após 15 minutos sem uso, e a primeira requisição depois disso leva cerca de 1 minuto. **Antes de apresentar, abra o link uns minutos antes.**
 - **Validade do banco gratuito:** o PostgreSQL gratuito do Render expira 30 dias depois de criado. Publique perto da data da apresentação.

@@ -27,7 +27,7 @@ function abrirEstoque(usuario: UsuarioLogado, rotasExtras: Record<string, unknow
 const linhaDo = async (nome: string) => (await screen.findByText(nome)).closest('tr')!;
 
 describe('Tela de Estoque (RN06 e RN07)', () => {
-  it('lista os insumos da API com status, quantidade e os cards de resumo', async () => {
+  it('CTI-12 lista os insumos da API com status, quantidade e os cards de resumo', async () => {
     abrirEstoque(usuarios.tecnico);
     const npk = await linhaDo('Fertilizante NPK');
     expect(within(npk).getByText('Baixo')).toBeInTheDocument();
@@ -36,7 +36,7 @@ describe('Tela de Estoque (RN06 e RN07)', () => {
     expect(screen.getByText('ABAIXO DO MÍNIMO').parentElement).toHaveTextContent('1');
   });
 
-  it('LEITOR só consulta: sem Adicionar, Entrada, Saída ou Editar', async () => {
+  it('CTI-13 LEITOR só consulta: sem Adicionar, Entrada, Saída ou Editar', async () => {
     abrirEstoque(usuarios.leitor);
     const npk = await linhaDo('Fertilizante NPK');
     expect(within(npk).queryByRole('button', { name: /entrada|saída/i })).not.toBeInTheDocument();
@@ -45,7 +45,7 @@ describe('Tela de Estoque (RN06 e RN07)', () => {
     expect(screen.queryByRole('button', { name: /adicionar insumo/i })).not.toBeInTheDocument();
   });
 
-  it('registra uma saída: mostra o saldo previsto, envia à API e confirma com aviso', async () => {
+  it('CTI-14 registra uma saída: mostra o saldo previsto, envia à API e confirma com aviso', async () => {
     const { chamadas } = abrirEstoque(usuarios.tecnico, {
       'POST /insumos/2/movimentacoes': { ...insumos[1], quantidade: 50, valorEmEstoque: 15500 },
     });
@@ -63,7 +63,7 @@ describe('Tela de Estoque (RN06 e RN07)', () => {
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 
-  it('RN06 — saldo insuficiente: o erro da API aparece no diálogo, que continua aberto', async () => {
+  it('CTI-15 RN06 — saldo insuficiente: o erro da API aparece no diálogo, que continua aberto', async () => {
     abrirEstoque(usuarios.tecnico, {
       'POST /insumos/1/movimentacoes': { status: 422, corpo: { erro: 'Saldo insuficiente para Fertilizante NPK', codigo: 'SALDO_INSUFICIENTE' } },
     });
@@ -78,7 +78,7 @@ describe('Tela de Estoque (RN06 e RN07)', () => {
     expect(screen.getByRole('dialog')).toBeInTheDocument();
   });
 
-  it('quantidade zero é recusada no próprio formulário, sem chamar a API', async () => {
+  it('CTI-16 quantidade zero é recusada no próprio formulário, sem chamar a API', async () => {
     const { chamadas } = abrirEstoque(usuarios.tecnico);
     const usuario = userEvent.setup();
     await usuario.click(within(await linhaDo('Fertilizante NPK')).getByRole('button', { name: /entrada/i }));
@@ -90,7 +90,7 @@ describe('Tela de Estoque (RN06 e RN07)', () => {
     expect(chamadas.some((c) => c.metodo === 'POST')).toBe(false);
   });
 
-  it('filtros viram parâmetros da consulta à API', async () => {
+  it('CTI-17 filtros viram parâmetros da consulta à API', async () => {
     const { chamadas } = abrirEstoque(usuarios.tecnico);
     const usuario = userEvent.setup();
     await linhaDo('Fertilizante NPK');
