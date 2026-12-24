@@ -61,7 +61,7 @@ export function HistoricoDialog({ insumo, onFechar }: { insumo: Insumo | null; o
                         <span className="flex items-center gap-1.5">
                           {entrada ? <ArrowDownToLine size={13} /> : <ArrowUpFromLine size={13} />} {entrada ? 'Entrada' : 'Saída'}
                         </span>
-                        {m.atividade && <span className="text-[10px] text-suave">{nomeDoTipoAtividade[m.atividade.tipo]}</span>}
+                        {m.atividade && <span className="text-xs text-suave">{nomeDoTipoAtividade[m.atividade.tipo]}</span>}
                       </td>
                       <td className="py-2 text-right text-titulo">
                         {entrada ? '+' : '−'}{formatarNumero(m.quantidade)} {insumo.unidade}

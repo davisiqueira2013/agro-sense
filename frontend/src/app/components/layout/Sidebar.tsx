@@ -74,7 +74,7 @@ export function Sidebar({ abaAtual, itens, onTrocarAba, usuario, badges = {}, on
                 <span className="text-sm">{item.id}</span>
               </div>
               {!!badge && (
-                <span className="bg-red-500 text-sobre-cor text-[10px] font-bold px-2 py-0.5 rounded-full font-mono">{badge}</span>
+                <span className="bg-red-500 text-sobre-cor text-xs font-bold px-2 py-0.5 rounded-full font-mono">{badge}</span>
               )}
             </button>
           );

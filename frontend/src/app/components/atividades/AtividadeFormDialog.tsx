@@ -152,8 +152,8 @@ export function AtividadeFormDialog({ aberto, atividade, talhoes, responsaveis, 
           </div>
 
           {tipo === 'PULVERIZACAO' && !erroGeral && (
-            <p className="flex items-center gap-2 text-[11px] font-mono text-suave">
-              <Wind size={14} /> Pulverizações não podem ser agendadas em talhões com alerta de vento forte na data (RN05).
+            <p className="flex items-center gap-2 text-xs font-mono text-suave">
+              <Wind size={14} /> Pulverizações não podem ser agendadas em talhões com alerta de vento forte na data.
             </p>
           )}
 

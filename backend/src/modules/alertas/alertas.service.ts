@@ -154,7 +154,7 @@ export async function sincronizar() {
   }
 
   if (falhas.length === comCoordenadas.length) {
-    throw new AppError(502, 'CLIMA_INDISPONIVEL', 'Não foi possível consultar a previsão do tempo (Open-Meteo). Verifique a conexão com a internet.', { falhas });
+    throw new AppError(502, 'CLIMA_INDISPONIVEL', 'A previsão do tempo está indisponível no momento. Os alertas já registrados continuam valendo. Tente novamente mais tarde.', { falhas });
   }
 
   const explicacao: Record<TipoAlerta, string> = {

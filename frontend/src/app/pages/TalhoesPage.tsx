@@ -147,11 +147,11 @@ export function TalhoesPage() {
               </div>
               <div className="grid grid-cols-2 gap-3 mt-6">
                 <div className="p-3 bg-fundo border border-borda rounded-lg">
-                  <span className="text-[10px] font-mono text-suave uppercase block mb-1">Cultura</span>
+                  <span className="text-xs font-mono text-suave uppercase block mb-1">Cultura</span>
                   <span className="text-sm font-bold text-titulo font-mono">{t.cultura}</span>
                 </div>
                 <div className="p-3 bg-fundo border border-borda rounded-lg">
-                  <span className="text-[10px] font-mono text-suave uppercase block mb-1">Área</span>
+                  <span className="text-xs font-mono text-suave uppercase block mb-1">Área</span>
                   <span className="text-sm font-bold text-titulo font-mono">{formatarNumero(t.areaHa)} ha</span>
                 </div>
               </div>

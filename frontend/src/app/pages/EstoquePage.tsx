@@ -98,7 +98,7 @@ export function EstoquePage() {
               <td data-label="Categoria" className="py-3 pr-3 text-gray-400">{nomeDaCategoria[i.categoria]}</td>
               <td data-label="Quantidade" className="py-3 pr-3 whitespace-nowrap">
                 <span className="text-titulo">{formatarNumero(i.quantidade)} {i.unidade}</span>
-                <p className="text-[11px] text-suave">mín. {formatarNumero(i.estoqueMinimo)} {i.unidade}</p>
+                <p className="text-xs text-suave">mín. {formatarNumero(i.estoqueMinimo)} {i.unidade}</p>
               </td>
               <td data-label="Custo unit." className="py-3 pr-3 text-gray-400 whitespace-nowrap">{formatarMoeda(i.custoUnitario)}</td>
               <td data-label="Status" className={`py-3 pr-3 font-bold ${toneClasses[toneDoInsumo[i.status]].text}`}>{nomeDoStatusInsumo[i.status]}</td>

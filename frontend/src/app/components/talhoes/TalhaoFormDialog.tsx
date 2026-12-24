@@ -174,7 +174,7 @@ export function TalhaoFormDialog({ aberto, talhao, onFechar, onSalvo }: Props) {
               <input id="longitude" inputMode="decimal" placeholder="-51,1696" className={inputClass} {...register('longitude', { validate: numeroValido })} />
               {erroDe('longitude')}
             </div>
-            <p className="col-span-6 text-[11px] font-mono text-suave -mt-2">
+            <p className="col-span-6 text-xs font-mono text-suave -mt-2">
               As coordenadas serão usadas para buscar a previsão do tempo do talhão.
             </p>
           </div>

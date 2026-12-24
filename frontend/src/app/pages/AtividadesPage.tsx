@@ -131,8 +131,10 @@ export function AtividadesPage() {
                 </td>
                 <td data-label="Talhão" className="py-4 pr-3 text-gray-300 whitespace-nowrap">{a.talhao.nome}</td>
                 <td data-label="Data prevista" className="py-4 pr-3 text-suave whitespace-nowrap">
-                  {rotuloDoDia(a.dataPrevista)}
-                  {a.dataConclusao && <p className="text-xs text-green-500 mt-1">concluída {formatarData(a.dataConclusao)}</p>}
+                  <div className="max-md:text-right">
+                    {rotuloDoDia(a.dataPrevista)}
+                    {a.dataConclusao && <p className="text-xs text-green-500 mt-1">concluída {formatarData(a.dataConclusao)}</p>}
+                  </div>
                 </td>
                 <td data-label="Responsável" className="py-4 pr-3 text-gray-300 whitespace-nowrap">{a.responsavel.nome}</td>
                 {podeEditar && (

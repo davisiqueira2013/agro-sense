@@ -94,7 +94,7 @@ export function UsuarioFormDialog({ aberto, usuario, ehVoce, onFechar, onSalvo }
               <select id="perfil" className={inputClass} disabled={ehVoce} {...register('perfil')}>
                 {(Object.keys(nomeDoPerfil) as Perfil[]).map((p) => <option key={p} value={p}>{nomeDoPerfil[p]}</option>)}
               </select>
-              <p className="text-[11px] font-mono text-suave mt-1">
+              <p className="text-xs font-mono text-suave mt-1">
                 {ehVoce ? 'Você não pode alterar o seu próprio perfil.' : DESCRICAO_PERFIL[perfil]}
               </p>
             </div>
