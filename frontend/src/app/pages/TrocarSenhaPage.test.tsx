@@ -9,14 +9,14 @@ const abrirSistema = () => render(<AuthProvider><App /></AuthProvider>);
 const comSenhaTemporaria = { ...usuarios.tecnico, trocarSenha: true };
 
 describe('Esqueci minha senha', () => {
-  it('o login explica como recuperar o acesso', async () => {
+  it('CTI-08 o login explica como recuperar o acesso', async () => {
     simularApi({});
     abrirSistema();
     await userEvent.setup().click(screen.getByRole('button', { name: 'Esqueci minha senha' }));
     expect(screen.getByRole('note')).toHaveTextContent('Peça ao administrador da fazenda para redefinir a sua senha');
   });
 
-  it('o login explica que a conta é criada pelo administrador', async () => {
+  it('CTI-09 o login explica que a conta é criada pelo administrador', async () => {
     simularApi({});
     abrirSistema();
     const usuario = userEvent.setup();
@@ -29,7 +29,7 @@ describe('Esqueci minha senha', () => {
     expect(screen.getByRole('note')).toHaveTextContent('redefinir a sua senha');
   });
 
-  it('quem entra com senha temporária precisa criar uma senha nova antes de usar o sistema', async () => {
+  it('CTI-10 quem entra com senha temporária precisa criar uma senha nova antes de usar o sistema', async () => {
     comSessao();
     const { chamadas } = simularApi({
       ...rotasBasicas(comSenhaTemporaria),
@@ -50,7 +50,7 @@ describe('Esqueci minha senha', () => {
     expect(chamadas.find((c) => c.caminho === '/auth/senha')?.corpo).toEqual({ senhaAtual: 'Kp7mQx3vRa', novaSenha: 'minhaSenha123' });
   });
 
-  it('confere a repetição e mostra o erro de senha atual incorreta', async () => {
+  it('CTI-11 confere a repetição e mostra o erro de senha atual incorreta', async () => {
     comSessao();
     simularApi({
       ...rotasBasicas(comSenhaTemporaria),

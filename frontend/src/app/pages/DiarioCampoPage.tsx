@@ -1,9 +1,10 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
 import { toast } from 'sonner';
-import { Clock, MapPin, Pencil, Plus, Search, Trash2, Users, X } from 'lucide-react';
+import { Clock, CloudOff, MapPin, Pencil, Plus, Search, Trash2, Users, X } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
 import { ApiError } from '../../services/api';
 import { diarioService, type FiltrosDiario } from '../../services/diarioService';
+import { descartar, lerSituacao, ouvirSituacao, pendentesDe } from '../../services/offline';
 import { talhoesService } from '../../services/talhoesService';
 import { RegistroFormDialog } from '../components/diario/RegistroFormDialog';
 import { Card } from '../components/shared/Card';
@@ -60,9 +61,14 @@ export function DiarioCampoPage() {
 
   const temFiltro = Object.values(filtros).some(Boolean);
 
-  const aoSalvar = (r: RegistroDiario, novo: boolean) => {
+  // Registros feitos sem conexão: lidos de novo sempre que a fila muda.
+  const { pendentes: totalPendentes } = useSyncExternalStore(ouvirSituacao, lerSituacao);
+  const pendentes = totalPendentes ? pendentesDe(usuario!.id) : [];
+
+  const aoSalvar = (situacao: 'criado' | 'atualizado' | 'guardado') => {
     setFormulario({ aberto: false });
-    toast.success(novo ? 'Registro salvo no diário' : 'Registro atualizado');
+    if (situacao === 'guardado') toast.info('Sem conexão: registro guardado neste aparelho. Ele será enviado quando a internet voltar.');
+    else toast.success(situacao === 'criado' ? 'Registro salvo no diário' : 'Registro atualizado');
     carregar(filtros);
   };
 
@@ -154,6 +160,28 @@ export function DiarioCampoPage() {
           </button>
         )}
       </Card>
+
+      {pendentes.length > 0 && (
+        <section aria-label="Aguardando envio" className="grid gap-3">
+          {pendentes.map((p) => (
+            <Card key={p.chaveCliente} className="p-4 border-dashed flex flex-wrap items-start justify-between gap-3">
+              <div className="min-w-0">
+                <h3 className="font-bold text-titulo">{p.dados.titulo}</h3>
+                <p className="text-sm text-gray-400 font-mono whitespace-pre-line">{p.dados.texto}</p>
+                {p.erro && <p className="mt-2 text-sm text-red-400">Recusado pelo servidor: {p.erro}</p>}
+              </div>
+              <div className="flex items-center gap-3 text-xs font-mono text-yellow-500">
+                <span className="flex items-center gap-1"><CloudOff size={14} /> {p.erro ? 'Não enviado' : 'Aguardando envio'}</span>
+                {p.erro && (
+                  <button type="button" onClick={() => descartar(p.chaveCliente)} className="text-red-400 underline underline-offset-4 cursor-pointer">
+                    Descartar
+                  </button>
+                )}
+              </div>
+            </Card>
+          ))}
+        </section>
+      )}
 
       {conteudo()}
 

@@ -3,28 +3,28 @@ import { simularApi } from '../test/apiFalsa';
 import { api, ApiError, EVENTO_SESSAO_EXPIRADA, tokenStorage } from './api';
 
 describe('Cliente HTTP (services/api.ts)', () => {
-  it('envia o token salvo no cabeçalho Authorization', async () => {
+  it('CTI-18 envia o token salvo no cabeçalho Authorization', async () => {
     tokenStorage.salvar('abc.def.ghi');
     const { chamadas } = simularApi({ 'GET /talhoes': [] });
     await api('/talhoes');
     expect(chamadas[0].cabecalhos.Authorization).toBe('Bearer abc.def.ghi');
   });
 
-  it('erro da API vira ApiError com status, código e a mensagem do backend', async () => {
+  it('CTI-19 erro da API vira ApiError com status, código e a mensagem do backend', async () => {
     simularApi({ 'POST /insumos/1/movimentacoes': { status: 422, corpo: { erro: 'Saldo insuficiente para Fertilizante NPK', codigo: 'SALDO_INSUFICIENTE' } } });
     const falha = await api('/insumos/1/movimentacoes', { method: 'POST', body: '{}' }).catch((e) => e);
     expect(falha).toBeInstanceOf(ApiError);
     expect(falha).toMatchObject({ status: 422, codigo: 'SALDO_INSUFICIENTE', message: 'Saldo insuficiente para Fertilizante NPK' });
   });
 
-  it('erro de validação (400) mostra o primeiro campo inválido', async () => {
+  it('CTI-20 erro de validação (400) mostra o primeiro campo inválido', async () => {
     simularApi({
       'POST /talhoes': { status: 400, corpo: { erro: 'Dados inválidos', codigo: 'DADOS_INVALIDOS', detalhes: [{ campo: 'areaHa', mensagem: 'A área deve ser maior que zero' }] } },
     });
     await expect(api('/talhoes', { method: 'POST', body: '{}' })).rejects.toThrow('A área deve ser maior que zero');
   });
 
-  it('401 com token salvo apaga a sessão e avisa a aplicação', async () => {
+  it('CTI-21 401 com token salvo apaga a sessão e avisa a aplicação', async () => {
     tokenStorage.salvar('token-vencido');
     simularApi({ 'GET /talhoes': { status: 401, corpo: { erro: 'Sessão expirada', codigo: 'TOKEN_EXPIRADO' } } });
     const ouvinte = vi.fn();
@@ -36,7 +36,7 @@ describe('Cliente HTTP (services/api.ts)', () => {
     window.removeEventListener(EVENTO_SESSAO_EXPIRADA, ouvinte);
   });
 
-  it('API fora do ar vira erro SEM_CONEXAO com mensagem amigável', async () => {
+  it('CTI-22 API fora do ar vira erro SEM_CONEXAO com mensagem amigável', async () => {
     vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new TypeError('Failed to fetch')));
     await expect(api('/talhoes')).rejects.toMatchObject({ codigo: 'SEM_CONEXAO', status: 0 });
   });

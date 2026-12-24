@@ -122,16 +122,18 @@ Acesse http://localhost:5173 e entre com um dos usuários da tabela acima (ex.: 
 | `npm run build` | Compila backend e frontend |
 | `npm test` | Roda os testes automatizados da API e da interface |
 | `npm run test:web` | Só os testes da interface (não precisa de banco) |
+| `npm run test:cobertura` | Testes da API e da interface com relatório de cobertura |
 | `npm run lint` | Verifica o código do frontend com ESLint |
 
 ## 🧪 Testes automatizados
 
-A API tem 65 testes automatizados (Vitest + Supertest) que cobrem as regras de negócio RN01 a RN12, a autenticação, o limite de tentativas de login, os perfis de acesso e a integração entre módulos. Eles rodam contra um PostgreSQL real, em um banco separado (`agrosense_test`), criado e migrado automaticamente; o banco de desenvolvimento não é tocado. O Open-Meteo é simulado nos testes, então não é preciso internet.
+A API tem 90 testes automatizados (Vitest + Supertest), numerados de CT-01 a CT-90, que cobrem as regras de negócio RN01 a RN12, a autenticação, o limite de tentativas de login, os perfis de acesso, a concorrência e a integração entre módulos. Eles rodam contra um PostgreSQL real, em um banco separado (`agrosense_test`), criado e migrado automaticamente; o banco de desenvolvimento não é tocado. O Open-Meteo é simulado nos testes, então não é preciso internet.
 
 Com o banco do Docker no ar (`npm run db:up`):
 
 ```bash
-npm test        # API e interface
+npm test                 # API e interface
+npm run test:cobertura   # o mesmo, com o relatório de cobertura
 ```
 
 | Arquivo | O que cobre |
@@ -143,11 +145,15 @@ npm test        # API e interface
 | `backend/tests/diario-usuarios.test.ts` | RN10 (autoria do diário) e RN11 (gestão de usuários) |
 | `backend/tests/relatorios.test.ts` | RN12 (geração, download e permissões dos relatórios em PDF) |
 | `backend/tests/limite-login.test.ts` | Bloqueio após tentativas de login com falha (proteção contra força bruta) |
-| `backend/tests/sistema.test.ts` | Health check, documentação, CORS e formato de erro |
+| `backend/tests/redefinir-senha.test.ts` | Senha temporária, troca obrigatória e troca da própria senha |
+| `backend/tests/concorrencia.test.ts` | Pedidos simultâneos: status da atividade, último administrador e atualização da previsão |
+| `backend/tests/uso-offline.test.ts` | Reenvio de registros feitos sem internet, sem duplicar |
+| `backend/tests/consultas-cadastros.test.ts` | Listagens, filtros, edições e exclusões de cada módulo |
+| `backend/tests/sistema.test.ts` | Health check, documentação, CORS, formato de erro e cabeçalhos de segurança |
 
 ### Testes da interface
 
-O frontend tem 24 testes (Vitest + Testing Library, em um navegador simulado com jsdom). A API é simulada por `src/test/apiFalsa.ts`, então eles rodam sem backend nem banco: `npm run test:web`.
+O frontend tem 41 testes, numerados de CTI-01 a CTI-41 (Vitest + Testing Library, em um navegador simulado com jsdom). A API é simulada por `src/test/apiFalsa.ts`, então eles rodam sem backend nem banco: `npm run test:web`.
 
 | Arquivo | O que cobre |
 | --- | --- |
@@ -155,6 +161,14 @@ O frontend tem 24 testes (Vitest + Testing Library, em um navegador simulado com
 | `frontend/src/app/pages/EstoquePage.test.tsx` | Lista e status dos insumos, LEITOR sem ações, saída com saldo previsto, saldo insuficiente (RN06), validação e filtros |
 | `frontend/src/services/api.test.ts` | Token no cabeçalho, erros da API, validação (400), sessão expirada (401) e API fora do ar |
 | `frontend/src/app/lib/regras.test.ts` | Permissões por perfil (RN02, RN10), menu e formatação pt-BR |
+| `frontend/src/app/pages/TrocarSenhaPage.test.tsx` | Esqueci minha senha, aviso de criar conta e troca da senha temporária |
+| `frontend/src/contexts/TemaContext.test.tsx` | Tema claro (padrão) e escuro |
+| `frontend/src/app/pages/telas.test.tsx` | Talhões, Atividades, Alertas, Relatórios e Usuários: dados, recusas da API e permissões |
+| `frontend/src/services/offline.test.tsx` | Consulta e registro no diário sem internet, e envio quando a conexão volta |
+
+## 📶 Uso sem internet
+
+Na versão publicada, o site fica guardado no aparelho (service worker) e abre sem conexão. As telas mostram a última consulta salva, com a data e a hora, e os registros do Diário de Campo ficam em uma fila enviada quando a internet volta. As demais ações precisam de conexão. Os dados salvos são apagados ao sair, e a tela de Usuários nunca é guardada. O código está em `frontend/public/sw.js` e `frontend/src/services/offline.ts`.
 
 ## 🌐 Publicação
 

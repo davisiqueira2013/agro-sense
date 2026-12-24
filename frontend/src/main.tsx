@@ -12,6 +12,11 @@ function Notificacoes() {
   return <Toaster theme={tema === "claro" ? "light" : "dark"} richColors position="top-right" closeButton />;
 }
 
+// Guarda os arquivos do site no aparelho, para abrir sem internet (só na versão publicada).
+if (import.meta.env.PROD && "serviceWorker" in navigator) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => undefined));
+}
+
 createRoot(document.getElementById("root")!).render(
   <TemaProvider>
     <AuthProvider>

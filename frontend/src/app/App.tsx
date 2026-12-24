@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Leaf, Loader2 } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { alertasService } from '../services/alertasService';
+import { AvisoConexao } from './components/layout/AvisoConexao';
 import { Header } from './components/layout/Header';
 import { Sidebar } from './components/layout/Sidebar';
 import { NOME_FAZENDA } from '../config';
@@ -24,6 +25,9 @@ export default function App() {
   const [abaAtual, setAbaAtual] = useState<TabId>('Dashboard');
   const [alertasAtivos, setAlertasAtivos] = useState(0);
   const [menuAberto, setMenuAberto] = useState(false);
+  // Muda quando registros guardados no aparelho são enviados, para a tela aberta buscar os dados de novo.
+  const [envios, setEnvios] = useState(0);
+  const aoEnviarFila = useCallback(() => setEnvios((n) => n + 1), []);
   const [alterarSenhaAberto, setAlterarSenhaAberto] = useState(false);
 
   // Contador de alertas ativos no menu e no sino (GET /api/alertas).
@@ -100,7 +104,8 @@ export default function App() {
           onAlterarSenha={() => setAlterarSenhaAberto(true)}
           onAbrirMenu={() => setMenuAberto(true)}
         />
-        <div className="p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto">{paginas[aba]}</div>
+        <AvisoConexao usuarioId={usuario.id} onEnviado={aoEnviarFila} />
+        <div key={envios} className="p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto">{paginas[aba]}</div>
       </main>
       <AlterarSenhaDialog aberto={alterarSenhaAberto} onFechar={() => setAlterarSenhaAberto(false)} />
     </div>

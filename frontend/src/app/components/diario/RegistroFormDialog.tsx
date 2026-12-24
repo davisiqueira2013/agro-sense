@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
+import { useAuth } from '../../../contexts/AuthContext';
 import { ApiError, errosDeCampo } from '../../../services/api';
 import { diarioService } from '../../../services/diarioService';
 import { paraInputData } from '../../lib/formatar';
@@ -25,10 +26,12 @@ type Props = {
   registro?: RegistroDiario;
   talhoes: Pick<Talhao, 'id' | 'nome'>[];
   onFechar: () => void;
-  onSalvo: (registro: RegistroDiario, novo: boolean) => void;
+  /** situacao "guardado": sem conexão, o registro ficou no aparelho e será enviado depois. */
+  onSalvo: (situacao: 'criado' | 'atualizado' | 'guardado') => void;
 };
 
 export function RegistroFormDialog({ aberto, registro, talhoes, onFechar, onSalvo }: Props) {
+  const { usuario } = useAuth();
   const { register, handleSubmit, reset, setError, formState: { errors, isSubmitting } } = useForm<Campos>({ defaultValues: vazio() });
   const [erroGeral, setErroGeral] = useState('');
 
@@ -50,8 +53,11 @@ export function RegistroFormDialog({ aberto, registro, talhoes, onFechar, onSalv
       talhaoId: c.talhaoId ? Number(c.talhaoId) : registro ? null : undefined,
     };
     try {
-      const salvo = registro ? await diarioService.atualizar(registro.id, dados) : await diarioService.criar(dados);
-      onSalvo(salvo, !registro);
+      if (registro) {
+        await diarioService.atualizar(registro.id, dados);
+        return onSalvo('atualizado');
+      }
+      onSalvo((await diarioService.criar(dados, usuario!)) ? 'criado' : 'guardado');
     } catch (erro) {
       if (!(erro instanceof ApiError)) return setErroGeral('Erro inesperado ao salvar.');
       const campos = errosDeCampo(erro.detalhes);
