@@ -26,7 +26,7 @@ const iconeDaSituacao: Record<SituacaoAtividade, JSX.Element> = {
 };
 
 const selectClass =
-  'bg-[#08100A] border border-[#1A2E20] text-gray-300 text-sm rounded-lg px-3 py-2 focus:outline-none focus:border-green-500 font-mono cursor-pointer';
+  'bg-fundo border border-borda text-gray-300 text-sm rounded-lg px-3 py-2 focus:outline-none focus:border-green-500 font-mono cursor-pointer';
 
 const botaoAcao =
   'flex items-center gap-1 px-2 py-1 rounded-md text-xs font-mono border border-transparent cursor-pointer transition-colors disabled:opacity-50 disabled:cursor-wait';
@@ -119,20 +119,20 @@ export function AtividadesPage() {
             const concluida = a.status === 'CONCLUIDA';
             const ocupado = processando === a.id;
             return (
-              <tr key={a.id} className="hover:bg-[#122216]/30 transition-colors align-top">
+              <tr key={a.id} className="hover:bg-realce/30 transition-colors align-top">
                 <td data-label="Status" className={`py-4 pr-3 ${toneClasses[toneDaSituacao[a.situacao]].text}`}>
                   <span className="flex items-center gap-2 whitespace-nowrap">
                     {iconeDaSituacao[a.situacao]} {nomeDaSituacao[a.situacao]}
                   </span>
                 </td>
                 <td data-label="Tipo" className="py-4 pr-3">
-                  <span className="text-white font-semibold">{nomeDoTipoAtividade[a.tipo]}</span>
-                  {a.observacao && <p className="text-xs text-[#5C8065] mt-1 max-w-56 truncate" title={a.observacao}>{a.observacao}</p>}
+                  <span className="text-titulo font-semibold">{nomeDoTipoAtividade[a.tipo]}</span>
+                  {a.observacao && <p className="text-xs text-suave mt-1 max-w-56 truncate" title={a.observacao}>{a.observacao}</p>}
                 </td>
                 <td data-label="Talhão" className="py-4 pr-3 text-gray-300 whitespace-nowrap">{a.talhao.nome}</td>
-                <td data-label="Data prevista" className="py-4 pr-3 text-[#5C8065] whitespace-nowrap">
+                <td data-label="Data prevista" className="py-4 pr-3 text-suave whitespace-nowrap">
                   {rotuloDoDia(a.dataPrevista)}
-                  {a.dataConclusao && <p className="text-xs text-green-600 mt-1">concluída {formatarData(a.dataConclusao)}</p>}
+                  {a.dataConclusao && <p className="text-xs text-green-500 mt-1">concluída {formatarData(a.dataConclusao)}</p>}
                 </td>
                 <td data-label="Responsável" className="py-4 pr-3 text-gray-300 whitespace-nowrap">{a.responsavel.nome}</td>
                 {podeEditar && (
@@ -153,7 +153,7 @@ export function AtividadesPage() {
                       {!concluida && (
                         <button type="button" onClick={() => setFormulario({ aberto: true, atividade: a })}
                           aria-label={`Editar atividade ${a.id}`} title="Editar"
-                          className="p-1.5 text-gray-500 hover:text-white hover:bg-[#122216] rounded-md cursor-pointer">
+                          className="p-1.5 text-gray-500 hover:text-titulo hover:bg-realce rounded-md cursor-pointer">
                           <Pencil size={14} />
                         </button>
                       )}
@@ -190,7 +190,7 @@ export function AtividadesPage() {
       />
 
       <Card className="p-3 flex flex-wrap items-center gap-3 shadow-none">
-        <span className="text-xs font-mono text-[#5C8065] uppercase tracking-wider ml-1">Filtros</span>
+        <span className="text-xs font-mono text-suave uppercase tracking-wider ml-1">Filtros</span>
         <select aria-label="Filtrar por situação" className={selectClass} value={filtros.situacao ?? ''} onChange={(e) => mudarFiltro('situacao', e.target.value)}>
           <option value="">Todas as situações</option>
           {(Object.keys(nomeDaSituacao) as SituacaoAtividade[]).map((s) => (
@@ -211,7 +211,7 @@ export function AtividadesPage() {
         </select>
         {temFiltro && (
           <button type="button" onClick={() => setFiltros({})}
-            className="flex items-center gap-1 text-xs font-mono text-[#5C8065] hover:text-white cursor-pointer">
+            className="flex items-center gap-1 text-xs font-mono text-suave hover:text-titulo cursor-pointer">
             <X size={14} /> Limpar
           </button>
         )}

@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { Bell, KeyRound, LogOut, Menu } from 'lucide-react';
+import { iniciais } from '../../lib/tones';
 import type { TabId } from '../../types';
 import { Avatar } from '../shared/Avatar';
+import { BotaoTema } from '../shared/BotaoTema';
 
 type HeaderProps = {
   abaAtual: TabId;
@@ -40,29 +42,30 @@ export function Header({ abaAtual, usuario, alertasAtivos, onVerAlertas, onSair,
   const rotuloSino = alertasAtivos > 0 ? `Notificações: ${alertasAtivos} alerta(s) climático(s) ativo(s)` : 'Notificações: nenhum alerta ativo';
 
   return (
-    <header className="h-16 border-b border-[#1A2E20] flex items-center justify-between gap-3 px-4 sm:px-6 lg:px-8 bg-[#08100A]/80 backdrop-blur sticky top-0 z-20">
+    <header className="h-16 border-b border-borda flex items-center justify-between gap-3 px-4 sm:px-6 lg:px-8 bg-fundo/80 backdrop-blur sticky top-0 z-20">
       <div className="flex items-center gap-2 min-w-0">
         <button
           type="button"
           onClick={onAbrirMenu}
           aria-label="Abrir menu"
           aria-controls="menu-principal"
-          className="-ml-2 p-2 text-gray-300 hover:text-white hover:bg-[#122216] rounded-lg cursor-pointer lg:hidden"
+          className="-ml-2 p-2 text-gray-300 hover:text-titulo hover:bg-realce rounded-lg cursor-pointer lg:hidden"
         >
           <Menu size={22} />
         </button>
-        <div className="text-sm font-mono text-[#5C8065] truncate">
+        <div className="text-sm font-mono text-suave truncate">
           <span className="hidden sm:inline">Módulo ativo: </span>
-          <span className="text-white font-bold">{abaAtual}</span>
+          <span className="text-titulo font-bold">{abaAtual}</span>
         </div>
       </div>
       <div className="flex items-center gap-4 sm:gap-6 shrink-0">
+        <BotaoTema />
         <button
           type="button"
           onClick={onVerAlertas}
           aria-label={rotuloSino}
           title={rotuloSino}
-          className="text-gray-400 hover:text-white transition-colors relative cursor-pointer"
+          className="text-gray-400 hover:text-titulo transition-colors relative cursor-pointer"
         >
           <Bell size={20} />
           {alertasAtivos > 0 && <span className="absolute -top-1 -right-1 w-2 h-2 bg-red-500 rounded-full" />}
@@ -72,10 +75,10 @@ export function Header({ abaAtual, usuario, alertasAtivos, onVerAlertas, onSair,
           <button
             type="button"
             onClick={() => setPerfilAberto((aberto) => !aberto)}
-            aria-label="Meu perfil"
+            aria-label={`${iniciais(usuario.nome)}: meu perfil`}
             aria-haspopup="dialog"
             aria-expanded={perfilAberto}
-            className="rounded-full cursor-pointer hover:ring-2 hover:ring-[#1A3320]"
+            className="rounded-full cursor-pointer hover:ring-2 hover:ring-borda-forte"
           >
             <Avatar nome={usuario.nome} />
           </button>
@@ -84,26 +87,26 @@ export function Header({ abaAtual, usuario, alertasAtivos, onVerAlertas, onSair,
             <div
               role="dialog"
               aria-label="Meu perfil"
-              className="absolute right-0 mt-2 w-72 bg-[#0C170F] border border-[#1A2E20] rounded-xl shadow-xl p-4 z-30"
+              className="absolute right-0 mt-2 w-72 bg-superficie border border-borda rounded-xl shadow-xl p-4 z-30"
             >
-              <div className="flex items-center gap-3 pb-3 border-b border-[#1A2E20]">
+              <div className="flex items-center gap-3 pb-3 border-b border-borda">
                 <Avatar nome={usuario.nome} />
                 <div className="min-w-0">
-                  <p className="text-sm font-medium text-white truncate">{usuario.nome}</p>
-                  <p className="text-xs text-[#5C8065] font-mono truncate">{usuario.email}</p>
+                  <p className="text-sm font-medium text-titulo truncate">{usuario.nome}</p>
+                  <p className="text-xs text-suave font-mono truncate">{usuario.email}</p>
                 </div>
               </div>
               <dl className="py-3 space-y-2 text-sm">
                 <div className="flex justify-between gap-3">
-                  <dt className="text-[#5C8065] font-mono text-xs">Cargo</dt>
+                  <dt className="text-suave font-mono text-xs">Cargo</dt>
                   <dd className="text-gray-200 text-right">{usuario.cargo}</dd>
                 </div>
                 <div className="flex justify-between gap-3">
-                  <dt className="text-[#5C8065] font-mono text-xs">Perfil de acesso</dt>
+                  <dt className="text-suave font-mono text-xs">Perfil de acesso</dt>
                   <dd className="text-gray-200 text-right">{usuario.perfil}</dd>
                 </div>
                 <div className="flex justify-between gap-3">
-                  <dt className="text-[#5C8065] font-mono text-xs">Fazenda</dt>
+                  <dt className="text-suave font-mono text-xs">Fazenda</dt>
                   <dd className="text-gray-200 text-right">{usuario.fazenda}</dd>
                 </div>
               </dl>
@@ -113,7 +116,7 @@ export function Header({ abaAtual, usuario, alertasAtivos, onVerAlertas, onSair,
                   setPerfilAberto(false);
                   onAlterarSenha();
                 }}
-                className="w-full flex items-center justify-center gap-2 px-3 py-2 mb-2 rounded-lg border border-[#1A2E20] text-gray-300 hover:text-white hover:bg-[#122216] text-sm cursor-pointer"
+                className="w-full flex items-center justify-center gap-2 px-3 py-2 mb-2 rounded-lg border border-borda text-gray-300 hover:text-titulo hover:bg-realce text-sm cursor-pointer"
               >
                 <KeyRound size={14} /> Alterar senha
               </button>
@@ -123,7 +126,7 @@ export function Header({ abaAtual, usuario, alertasAtivos, onVerAlertas, onSair,
                   setPerfilAberto(false);
                   onSair();
                 }}
-                className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-lg border border-[#1A2E20] text-gray-300 hover:text-white hover:bg-[#122216] text-sm cursor-pointer"
+                className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-lg border border-borda text-gray-300 hover:text-titulo hover:bg-realce text-sm cursor-pointer"
               >
                 <LogOut size={14} /> Sair
               </button>

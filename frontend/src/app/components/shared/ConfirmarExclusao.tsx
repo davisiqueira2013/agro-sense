@@ -36,15 +36,15 @@ export function ConfirmarExclusao({ aberto, titulo, descricao, onCancelar, onCon
 
   return (
     <AlertDialog open={aberto} onOpenChange={(abrir) => !abrir && !excluindo && onCancelar()}>
-      <AlertDialogContent className="bg-[#0C170F] border-[#1A2E20] text-gray-200">
+      <AlertDialogContent className="bg-superficie border-borda text-gray-200">
         <AlertDialogHeader>
-          <AlertDialogTitle className="text-white">{titulo}</AlertDialogTitle>
-          <AlertDialogDescription className="text-[#5C8065] font-mono text-sm">{descricao}</AlertDialogDescription>
+          <AlertDialogTitle className="text-titulo">{titulo}</AlertDialogTitle>
+          <AlertDialogDescription className="text-suave font-mono text-sm">{descricao}</AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel
             disabled={excluindo}
-            className="bg-[#08100A] border-[#1A2E20] text-gray-300 hover:bg-[#122216] hover:text-white cursor-pointer font-mono"
+            className="bg-fundo border-borda text-gray-300 hover:bg-realce hover:text-titulo cursor-pointer font-mono"
           >
             Cancelar
           </AlertDialogCancel>
@@ -52,7 +52,7 @@ export function ConfirmarExclusao({ aberto, titulo, descricao, onCancelar, onCon
             type="button"
             onClick={confirmar}
             disabled={excluindo}
-            className="flex items-center justify-center gap-2 px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-md text-sm font-medium cursor-pointer disabled:opacity-70"
+            className="flex items-center justify-center gap-2 px-4 py-2 bg-red-600 hover:bg-red-700 text-sobre-cor rounded-md text-sm font-medium cursor-pointer disabled:opacity-70"
           >
             {excluindo && <Loader2 size={16} className="animate-spin" />}
             {textoConfirmar}

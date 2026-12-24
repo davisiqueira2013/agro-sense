@@ -76,12 +76,12 @@ export function TrocarSenhaForm({ rotuloSenhaAtual = 'Senha atual', textoConfirm
       <div className="flex justify-end gap-3 pt-2">
         {onCancelar && (
           <button type="button" onClick={onCancelar} disabled={enviando}
-            className="px-4 py-2 bg-[#08100A] border border-[#1A2E20] rounded-lg text-sm text-gray-300 hover:bg-[#122216] cursor-pointer font-mono">
+            className="px-4 py-2 bg-fundo border border-borda rounded-lg text-sm text-gray-300 hover:bg-realce cursor-pointer font-mono">
             Cancelar
           </button>
         )}
         <button type="submit" disabled={enviando}
-          className="flex items-center gap-2 px-4 py-2 bg-[#4CAF50] hover:bg-[#43A047] text-white rounded-lg text-sm font-medium cursor-pointer disabled:opacity-70">
+          className="flex items-center gap-2 px-4 py-2 bg-primario hover:bg-primario-forte text-sobre-cor rounded-lg text-sm font-medium cursor-pointer disabled:opacity-70">
           {enviando && <Loader2 size={16} className="animate-spin" />}
           {textoConfirmar}
         </button>

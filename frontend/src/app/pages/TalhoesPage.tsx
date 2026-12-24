@@ -78,7 +78,7 @@ export function TalhoesPage() {
             onClick={() => setFormulario({ aberto: true, talhao: t })}
             aria-label={`Editar ${t.nome}`}
             title="Editar"
-            className="p-1.5 text-gray-500 hover:text-white hover:bg-[#122216] rounded-md cursor-pointer"
+            className="p-1.5 text-gray-500 hover:text-titulo hover:bg-realce rounded-md cursor-pointer"
           >
             <Pencil size={15} />
           </button>
@@ -98,7 +98,7 @@ export function TalhoesPage() {
     );
 
   const badge = (t: Talhao) => (
-    <span className={`text-xs font-mono px-2.5 py-1 rounded-full border bg-[#08100A] whitespace-nowrap ${toneClasses[toneDoTalhao[t.status]].badge}`}>
+    <span className={`text-xs font-mono px-2.5 py-1 rounded-full border bg-fundo whitespace-nowrap ${toneClasses[toneDoTalhao[t.status]].badge}`}>
       {nomeDoStatusTalhao[t.status]}
     </span>
   );
@@ -114,13 +114,13 @@ export function TalhoesPage() {
       return (
         <DataTable colunas={['NOME', 'MUNICÍPIO', 'CULTURA', 'ÁREA', 'STATUS', 'ATIVIDADES', '']}>
           {talhoes.map((t) => (
-            <tr key={t.id} className="hover:bg-[#122216]/30 transition-colors">
-              <td data-label="Nome" className="py-3 text-white font-semibold">{t.nome}</td>
+            <tr key={t.id} className="hover:bg-realce/30 transition-colors">
+              <td data-label="Nome" className="py-3 text-titulo font-semibold">{t.nome}</td>
               <td data-label="Município" className="py-3 text-gray-400">{t.municipio}, {t.uf}</td>
               <td data-label="Cultura" className="py-3 text-gray-300">{t.cultura}</td>
-              <td data-label="Área" className="py-3 text-white">{formatarNumero(t.areaHa)} ha</td>
+              <td data-label="Área" className="py-3 text-titulo">{formatarNumero(t.areaHa)} ha</td>
               <td data-label="Status" className="py-3">{badge(t)}</td>
-              <td data-label="Atividades" className="py-3 text-[#5C8065]">{t._count.atividades}</td>
+              <td data-label="Atividades" className="py-3 text-suave">{t._count.atividades}</td>
               <td className="py-3">{acoes(t)}</td>
             </tr>
           ))}
@@ -135,8 +135,8 @@ export function TalhoesPage() {
             <div>
               <div className="flex justify-between items-start gap-3 mb-2">
                 <div>
-                  <h3 className="text-lg font-bold text-white">{t.nome}</h3>
-                  <div className="flex items-center gap-1 text-xs text-[#5C8065] font-mono mt-0.5">
+                  <h3 className="text-lg font-bold text-titulo">{t.nome}</h3>
+                  <div className="flex items-center gap-1 text-xs text-suave font-mono mt-0.5">
                     <MapPin size={12} /> {t.municipio}, {t.uf}
                   </div>
                 </div>
@@ -146,17 +146,17 @@ export function TalhoesPage() {
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-3 mt-6">
-                <div className="p-3 bg-[#08100A] border border-[#1A2E20] rounded-lg">
-                  <span className="text-[10px] font-mono text-[#5C8065] uppercase block mb-1">Cultura</span>
-                  <span className="text-sm font-bold text-white font-mono">{t.cultura}</span>
+                <div className="p-3 bg-fundo border border-borda rounded-lg">
+                  <span className="text-[10px] font-mono text-suave uppercase block mb-1">Cultura</span>
+                  <span className="text-sm font-bold text-titulo font-mono">{t.cultura}</span>
                 </div>
-                <div className="p-3 bg-[#08100A] border border-[#1A2E20] rounded-lg">
-                  <span className="text-[10px] font-mono text-[#5C8065] uppercase block mb-1">Área</span>
-                  <span className="text-sm font-bold text-white font-mono">{formatarNumero(t.areaHa)} ha</span>
+                <div className="p-3 bg-fundo border border-borda rounded-lg">
+                  <span className="text-[10px] font-mono text-suave uppercase block mb-1">Área</span>
+                  <span className="text-sm font-bold text-titulo font-mono">{formatarNumero(t.areaHa)} ha</span>
                 </div>
               </div>
             </div>
-            <div className="flex justify-between items-center mt-6 pt-4 border-t border-[#1A2E20] text-xs text-[#5C8065] font-mono">
+            <div className="flex justify-between items-center mt-6 pt-4 border-t border-borda text-xs text-suave font-mono">
               <div className="flex items-center gap-3">
                 <span className="flex items-center gap-1" title="Temperatura">
                   <Thermometer size={14} /> {t.temperaturaAtual === null ? '—' : `${formatarNumero(t.temperaturaAtual)}°C`}
@@ -205,14 +205,14 @@ export function TalhoesPage() {
       />
 
       <Card className="p-3 flex items-center gap-3 shadow-none">
-        <Search size={18} className="text-[#5C8065] ml-2" />
+        <Search size={18} className="text-suave ml-2" />
         <input
           type="search"
           value={busca}
           onChange={(e) => setBusca(e.target.value)}
           aria-label="Buscar talhões"
           placeholder="Buscar por nome ou cultura..."
-          className="bg-transparent border-none text-gray-200 text-sm focus:outline-none w-full font-mono placeholder-[#5C8065]"
+          className="bg-transparent border-none text-gray-200 text-sm focus:outline-none w-full font-mono placeholder-suave"
         />
       </Card>
 

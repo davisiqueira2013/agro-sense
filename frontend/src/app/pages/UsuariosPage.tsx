@@ -18,7 +18,7 @@ import type { Perfil, Usuario } from '../types';
 const corDoPerfil: Record<Perfil, string> = {
   ADMIN: 'text-green-400 border-green-900/50',
   TECNICO: 'text-blue-400 border-blue-900/40',
-  LEITOR: 'text-gray-400 border-[#1A2E20]',
+  LEITOR: 'text-gray-400 border-borda',
 };
 
 export function UsuariosPage() {
@@ -103,26 +103,26 @@ export function UsuariosPage() {
             {usuarios.map((u) => {
               const ehVoce = u.id === logado!.id;
               return (
-                <tr key={u.id} className="hover:bg-[#122216]/30 transition-colors">
+                <tr key={u.id} className="hover:bg-realce/30 transition-colors">
                   <td data-label="Nome" className="py-3 pr-3">
                     <span className="flex items-center gap-3">
                       <Avatar nome={u.nome} apagado={!u.ativo} />
-                      <span className={u.ativo ? 'text-white font-semibold' : 'text-gray-500 font-semibold'}>
-                        {u.nome}{ehVoce && <span className="text-[#5C8065] font-normal"> (você)</span>}
+                      <span className={u.ativo ? 'text-titulo font-semibold' : 'text-gray-500 font-semibold'}>
+                        {u.nome}{ehVoce && <span className="text-suave font-normal"> (você)</span>}
                       </span>
                     </span>
                   </td>
                   <td data-label="E-mail" className="py-3 pr-3 text-gray-400 break-all">{u.email}</td>
                   <td data-label="Cargo" className="py-3 pr-3 text-gray-300">{u.cargo}</td>
                   <td data-label="Perfil" className="py-3 pr-3">
-                    <span className={`px-2 py-1 rounded text-xs border bg-[#08100A] ${corDoPerfil[u.perfil]}`}>{nomeDoPerfil[u.perfil]}</span>
+                    <span className={`px-2 py-1 rounded text-xs border bg-fundo ${corDoPerfil[u.perfil]}`}>{nomeDoPerfil[u.perfil]}</span>
                   </td>
                   <td data-label="Status" className="py-3 pr-3">
-                    <span className={`px-2 py-1 rounded text-xs font-bold border ${u.ativo ? 'bg-[#122216] border-green-900/50 text-green-500' : 'bg-[#08100A] border-[#1A2E20] text-gray-500'}`}>
+                    <span className={`px-2 py-1 rounded text-xs font-bold border ${u.ativo ? 'bg-realce border-green-900/50 text-green-500' : 'bg-fundo border-borda text-gray-500'}`}>
                       {u.ativo ? 'Ativo' : 'Inativo'}
                     </span>
                     {u.ativo && u.trocarSenha && (
-                      <span title="Entrou com senha temporária e ainda não criou a própria" className="ml-1 px-2 py-1 rounded text-xs border border-yellow-900/50 text-yellow-500 bg-[#08100A]">
+                      <span title="Entrou com senha temporária e ainda não criou a própria" className="ml-1 px-2 py-1 rounded text-xs border border-yellow-900/50 text-yellow-500 bg-fundo">
                         Senha temporária
                       </span>
                     )}
@@ -130,12 +130,12 @@ export function UsuariosPage() {
                   <td className="py-2">
                     <div className="flex items-center gap-1">
                       <button type="button" onClick={() => setFormulario({ aberto: true, usuario: u })} title="Editar" aria-label={`Editar ${u.nome}`}
-                        className="p-1.5 text-gray-500 hover:text-white hover:bg-[#122216] rounded-md cursor-pointer">
+                        className="p-1.5 text-gray-500 hover:text-titulo hover:bg-realce rounded-md cursor-pointer">
                         <Pencil size={14} />
                       </button>
                       {!ehVoce && u.ativo && (
                         <button type="button" onClick={() => setParaRedefinir(u)} title="Redefinir senha" aria-label={`Redefinir senha de ${u.nome}`}
-                          className="p-1.5 text-gray-500 hover:text-white hover:bg-[#122216] rounded-md cursor-pointer">
+                          className="p-1.5 text-gray-500 hover:text-titulo hover:bg-realce rounded-md cursor-pointer">
                           <KeyRound size={14} />
                         </button>
                       )}

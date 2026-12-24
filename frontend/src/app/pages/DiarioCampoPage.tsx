@@ -17,7 +17,7 @@ import { nomeDaCategoriaRegistro, toneClasses, toneDaCategoriaRegistro } from '.
 import type { CategoriaRegistro, RegistroDiario, Talhao } from '../types';
 
 const selectClass =
-  'bg-[#08100A] border border-[#1A2E20] text-gray-300 text-sm rounded-lg px-3 py-2 focus:outline-none focus:border-green-500 font-mono cursor-pointer';
+  'bg-fundo border border-borda text-gray-300 text-sm rounded-lg px-3 py-2 focus:outline-none focus:border-green-500 font-mono cursor-pointer';
 
 export function DiarioCampoPage() {
   const { usuario } = useAuth();
@@ -92,12 +92,12 @@ export function DiarioCampoPage() {
           return (
             <Card key={r.id} className="p-6 flex flex-col gap-3">
               <div className="flex justify-between items-start gap-3">
-                <h3 className="text-lg font-bold text-white">{r.titulo}</h3>
+                <h3 className="text-lg font-bold text-titulo">{r.titulo}</h3>
                 <div className="flex items-center gap-1 shrink-0">
                   {podeAlterar && (
                     <>
                       <button type="button" onClick={() => setFormulario({ aberto: true, registro: r })} title="Editar" aria-label={`Editar ${r.titulo}`}
-                        className="p-1.5 text-gray-500 hover:text-white hover:bg-[#122216] rounded-md cursor-pointer">
+                        className="p-1.5 text-gray-500 hover:text-titulo hover:bg-realce rounded-md cursor-pointer">
                         <Pencil size={14} />
                       </button>
                       <button type="button" onClick={() => setParaExcluir(r)} title="Excluir" aria-label={`Excluir ${r.titulo}`}
@@ -106,13 +106,13 @@ export function DiarioCampoPage() {
                       </button>
                     </>
                   )}
-                  <span className={`ml-1 text-xs font-mono px-2 py-1 rounded bg-[#08100A] border ${toneClasses[toneDaCategoriaRegistro[r.categoria]].badge}`}>
+                  <span className={`ml-1 text-xs font-mono px-2 py-1 rounded bg-fundo border ${toneClasses[toneDaCategoriaRegistro[r.categoria]].badge}`}>
                     {nomeDaCategoriaRegistro[r.categoria]}
                   </span>
                 </div>
               </div>
               <p className="text-sm text-gray-400 font-mono whitespace-pre-line">{r.texto}</p>
-              <div className="flex flex-wrap items-center gap-4 text-xs font-mono text-[#5C8065] mt-2">
+              <div className="flex flex-wrap items-center gap-4 text-xs font-mono text-suave mt-2">
                 <span className="flex items-center gap-1"><Clock size={14} /> {rotuloDoDia(r.data)}</span>
                 <span className="flex items-center gap-1"><Users size={14} /> {r.autor.nome}{proprio && ' (você)'}</span>
                 {r.talhao && <span className="flex items-center gap-1"><MapPin size={14} /> {r.talhao.nome}</span>}
@@ -133,10 +133,10 @@ export function DiarioCampoPage() {
       />
 
       <Card className="p-3 flex flex-wrap items-center gap-3 shadow-none">
-        <Search size={18} className="text-[#5C8065] ml-2" />
+        <Search size={18} className="text-suave ml-2" />
         <input type="search" value={busca} onChange={(e) => setBusca(e.target.value)} aria-label="Buscar no diário"
           placeholder="Buscar no título ou no texto..."
-          className="bg-transparent border-none text-gray-200 text-sm focus:outline-none flex-1 min-w-40 font-mono placeholder-[#5C8065]" />
+          className="bg-transparent border-none text-gray-200 text-sm focus:outline-none flex-1 min-w-40 font-mono placeholder-suave" />
         <select aria-label="Filtrar por categoria" className={selectClass} value={filtros.categoria ?? ''}
           onChange={(e) => setFiltros((f) => ({ ...f, categoria: (e.target.value || undefined) as CategoriaRegistro | undefined }))}>
           <option value="">Todas as categorias</option>
@@ -149,7 +149,7 @@ export function DiarioCampoPage() {
         </select>
         {temFiltro && (
           <button type="button" onClick={() => { setBusca(''); setFiltros({}); }}
-            className="flex items-center gap-1 text-xs font-mono text-[#5C8065] hover:text-white cursor-pointer">
+            className="flex items-center gap-1 text-xs font-mono text-suave hover:text-titulo cursor-pointer">
             <X size={14} /> Limpar
           </button>
         )}

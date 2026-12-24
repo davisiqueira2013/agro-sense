@@ -47,8 +47,8 @@ type Props = {
 };
 
 const inputClass =
-  'w-full bg-[#08100A] border border-[#1A2E20] text-gray-200 text-sm rounded-lg p-2.5 focus:outline-none focus:border-green-500 transition-colors font-mono placeholder-[#3E5A45]';
-const labelClass = 'block text-xs font-mono text-[#5C8065] mb-1.5 uppercase tracking-wider';
+  'w-full bg-fundo border border-borda text-gray-200 text-sm rounded-lg p-2.5 focus:outline-none focus:border-green-500 transition-colors font-mono placeholder-dica';
+const labelClass = 'block text-xs font-mono text-suave mb-1.5 uppercase tracking-wider';
 
 export function TalhaoFormDialog({ aberto, talhao, onFechar, onSalvo }: Props) {
   const {
@@ -107,10 +107,10 @@ export function TalhaoFormDialog({ aberto, talhao, onFechar, onSalvo }: Props) {
 
   return (
     <Dialog open={aberto} onOpenChange={(abrir) => !abrir && !isSubmitting && onFechar()}>
-      <DialogContent className="bg-[#0C170F] border-[#1A2E20] text-gray-200 sm:max-w-xl">
+      <DialogContent className="bg-superficie border-borda text-gray-200 sm:max-w-xl">
         <DialogHeader>
-          <DialogTitle className="text-white text-xl">{talhao ? `Editar ${talhao.nome}` : 'Novo talhão'}</DialogTitle>
-          <DialogDescription className="text-[#5C8065] font-mono text-xs">
+          <DialogTitle className="text-titulo text-xl">{talhao ? `Editar ${talhao.nome}` : 'Novo talhão'}</DialogTitle>
+          <DialogDescription className="text-suave font-mono text-xs">
             {talhao ? 'Altere os dados e salve.' : 'Cadastre uma nova área de cultivo da fazenda.'}
           </DialogDescription>
         </DialogHeader>
@@ -174,7 +174,7 @@ export function TalhaoFormDialog({ aberto, talhao, onFechar, onSalvo }: Props) {
               <input id="longitude" inputMode="decimal" placeholder="-51,1696" className={inputClass} {...register('longitude', { validate: numeroValido })} />
               {erroDe('longitude')}
             </div>
-            <p className="col-span-6 text-[11px] font-mono text-[#5C8065] -mt-2">
+            <p className="col-span-6 text-[11px] font-mono text-suave -mt-2">
               As coordenadas serão usadas para buscar a previsão do tempo do talhão.
             </p>
           </div>
@@ -186,14 +186,14 @@ export function TalhaoFormDialog({ aberto, talhao, onFechar, onSalvo }: Props) {
               type="button"
               onClick={onFechar}
               disabled={isSubmitting}
-              className="px-4 py-2 bg-[#08100A] border border-[#1A2E20] rounded-lg text-sm text-gray-300 hover:bg-[#122216] cursor-pointer font-mono"
+              className="px-4 py-2 bg-fundo border border-borda rounded-lg text-sm text-gray-300 hover:bg-realce cursor-pointer font-mono"
             >
               Cancelar
             </button>
             <button
               type="submit"
               disabled={isSubmitting}
-              className="flex items-center gap-2 px-4 py-2 bg-[#4CAF50] hover:bg-[#43A047] text-white rounded-lg text-sm font-medium cursor-pointer disabled:opacity-70"
+              className="flex items-center gap-2 px-4 py-2 bg-primario hover:bg-primario-forte text-sobre-cor rounded-lg text-sm font-medium cursor-pointer disabled:opacity-70"
             >
               {isSubmitting && <Loader2 size={16} className="animate-spin" />}
               {talhao ? 'Salvar alterações' : 'Cadastrar talhão'}

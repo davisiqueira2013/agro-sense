@@ -26,10 +26,10 @@ export function HistoricoDialog({ insumo, onFechar }: { insumo: Insumo | null; o
 
   return (
     <Dialog open onOpenChange={(abrir) => !abrir && onFechar()}>
-      <DialogContent className="bg-[#0C170F] border-[#1A2E20] text-gray-200 sm:max-w-2xl">
+      <DialogContent className="bg-superficie border-borda text-gray-200 sm:max-w-2xl">
         <DialogHeader>
-          <DialogTitle className="text-white text-xl">Histórico — {insumo.nome}</DialogTitle>
-          <DialogDescription className="text-[#5C8065] font-mono text-xs">
+          <DialogTitle className="text-titulo text-xl">Histórico — {insumo.nome}</DialogTitle>
+          <DialogDescription className="text-suave font-mono text-xs">
             Saldo atual {formatarNumero(insumo.quantidade)} {insumo.unidade} · últimas 50 movimentações
           </DialogDescription>
         </DialogHeader>
@@ -37,13 +37,13 @@ export function HistoricoDialog({ insumo, onFechar }: { insumo: Insumo | null; o
         <div className="max-h-[55vh] overflow-y-auto">
           {erro && <p className="text-sm font-mono text-red-400">{erro}</p>}
           {!movimentacoes && !erro && (
-            <p className="flex items-center gap-2 text-sm font-mono text-[#5C8065]"><Loader2 size={16} className="animate-spin" /> Carregando...</p>
+            <p className="flex items-center gap-2 text-sm font-mono text-suave"><Loader2 size={16} className="animate-spin" /> Carregando...</p>
           )}
-          {movimentacoes?.length === 0 && <p className="text-sm font-mono text-[#5C8065]">Nenhuma movimentação registrada.</p>}
+          {movimentacoes?.length === 0 && <p className="text-sm font-mono text-suave">Nenhuma movimentação registrada.</p>}
           {movimentacoes && movimentacoes.length > 0 && (
             <table className="w-full text-left text-sm font-mono">
               <thead>
-                <tr className="text-xs text-[#5C8065] border-b border-[#1A2E20]">
+                <tr className="text-xs text-suave border-b border-borda">
                   <th className="pb-2 font-medium">DATA</th>
                   <th className="pb-2 font-medium">TIPO</th>
                   <th className="pb-2 font-medium text-right">QTD.</th>
@@ -51,7 +51,7 @@ export function HistoricoDialog({ insumo, onFechar }: { insumo: Insumo | null; o
                   <th className="pb-2 font-medium pl-4">POR</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#1A2E20]/50">
+              <tbody className="divide-y divide-borda/50">
                 {movimentacoes.map((m) => {
                   const entrada = m.tipo === 'ENTRADA';
                   return (
@@ -61,9 +61,9 @@ export function HistoricoDialog({ insumo, onFechar }: { insumo: Insumo | null; o
                         <span className="flex items-center gap-1.5">
                           {entrada ? <ArrowDownToLine size={13} /> : <ArrowUpFromLine size={13} />} {entrada ? 'Entrada' : 'Saída'}
                         </span>
-                        {m.atividade && <span className="text-[10px] text-[#5C8065]">{nomeDoTipoAtividade[m.atividade.tipo]}</span>}
+                        {m.atividade && <span className="text-[10px] text-suave">{nomeDoTipoAtividade[m.atividade.tipo]}</span>}
                       </td>
-                      <td className="py-2 text-right text-white">
+                      <td className="py-2 text-right text-titulo">
                         {entrada ? '+' : '−'}{formatarNumero(m.quantidade)} {insumo.unidade}
                       </td>
                       <td className="py-2 text-right text-gray-400">{formatarMoeda(m.custoUnitario)}</td>

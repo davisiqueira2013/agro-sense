@@ -39,7 +39,7 @@ export default function App() {
   // Conferindo o token salvo com a API (GET /api/auth/me).
   if (carregando) {
     return (
-      <div className="min-h-screen bg-[#08100A] flex flex-col items-center justify-center gap-4 text-[#5C8065] font-mono text-sm">
+      <div className="min-h-screen bg-fundo flex flex-col items-center justify-center gap-4 text-suave font-mono text-sm">
         <Leaf className="w-8 h-8 text-green-500" />
         <span className="flex items-center gap-2">
           <Loader2 size={16} className="animate-spin" /> Carregando...
@@ -73,7 +73,7 @@ export default function App() {
   };
 
   return (
-    <div className="flex min-h-screen bg-[#08100A] text-gray-200">
+    <div className="flex min-h-screen bg-fundo text-gray-200">
       <Sidebar
         abaAtual={aba}
         itens={itens}
@@ -84,7 +84,7 @@ export default function App() {
         aberto={menuAberto}
         onFechar={() => setMenuAberto(false)}
       />
-      <main className="flex-1 min-w-0 lg:ml-64 min-h-screen bg-[#08100A] text-gray-200">
+      <main className="flex-1 min-w-0 lg:ml-64 min-h-screen bg-fundo text-gray-200">
         <Header
           abaAtual={aba}
           usuario={{

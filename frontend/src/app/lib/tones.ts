@@ -43,9 +43,9 @@ export const toneClasses: Record<Tone, ToneClasses> = {
   },
   gray: {
     text: 'text-gray-500',
-    iconBox: 'bg-[#08100A] text-gray-500 border-[#1A2E20]',
-    border: 'border-[#1A2E20]',
-    badge: 'text-gray-500 border-[#1A2E20]',
+    iconBox: 'bg-fundo text-gray-500 border-borda',
+    border: 'border-borda',
+    badge: 'text-gray-500 border-borda',
     accentBar: 'border-l-gray-500',
   },
 };

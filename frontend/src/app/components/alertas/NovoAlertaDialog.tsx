@@ -72,10 +72,10 @@ export function NovoAlertaDialog({ aberto, talhoes, onFechar, onCriado }: Props)
 
   return (
     <Dialog open={aberto} onOpenChange={(abrir) => !abrir && !isSubmitting && onFechar()}>
-      <DialogContent className="bg-[#0C170F] border-[#1A2E20] text-gray-200 sm:max-w-xl">
+      <DialogContent className="bg-superficie border-borda text-gray-200 sm:max-w-xl">
         <DialogHeader>
-          <DialogTitle className="text-white text-xl">Novo alerta</DialogTitle>
-          <DialogDescription className="text-[#5C8065] font-mono text-xs">
+          <DialogTitle className="text-titulo text-xl">Novo alerta</DialogTitle>
+          <DialogDescription className="text-suave font-mono text-xs">
             Registre um risco observado pela equipe. Alertas de vento forte bloqueiam pulverizações (RN05).
           </DialogDescription>
         </DialogHeader>
@@ -111,7 +111,7 @@ export function NovoAlertaDialog({ aberto, talhoes, onFechar, onCriado }: Props)
               <div className="flex items-center justify-between mb-1.5">
                 <span className={labelClass + ' mb-0'}>Talhões afetados *</span>
                 <button type="button" onClick={() => setSelecionados(todos ? [] : talhoes.map((t) => t.id))}
-                  className="text-xs font-mono text-[#5C8065] hover:text-green-500 cursor-pointer">
+                  className="text-xs font-mono text-suave hover:text-green-500 cursor-pointer">
                   {todos ? 'Desmarcar todos' : 'Toda a fazenda'}
                 </button>
               </div>
@@ -121,7 +121,7 @@ export function NovoAlertaDialog({ aberto, talhoes, onFechar, onCriado }: Props)
                   return (
                     <button key={t.id} type="button" onClick={() => alternar(t.id)} aria-pressed={marcado}
                       className={`px-3 py-1.5 rounded-lg border text-xs font-mono cursor-pointer transition-colors ${
-                        marcado ? 'bg-green-950/40 border-green-700 text-green-400' : 'bg-[#08100A] border-[#1A2E20] text-gray-400 hover:border-[#5C8065]'
+                        marcado ? 'bg-green-950/40 border-green-700 text-green-400' : 'bg-fundo border-borda text-gray-400 hover:border-suave'
                       }`}>
                       {t.nome}
                     </button>

@@ -1,1 +1,92 @@
 @import "tailwindcss";
+
+/* Cores do sistema. Cada nome vira uma classe do Tailwind: bg-superficie, text-suave, border-borda... */
+@theme inline {
+  --color-fundo: var(--fundo);
+  --color-superficie: var(--superficie);
+  --color-menu: var(--menu);
+  --color-realce: var(--realce);
+  --color-borda: var(--borda);
+  --color-borda-forte: var(--borda-forte);
+  --color-titulo: var(--titulo);
+  --color-suave: var(--suave);
+  --color-dica: var(--dica);
+  --color-primario: var(--primario);
+  --color-primario-forte: var(--primario-forte);
+  --color-sobre-cor: #ffffff;
+}
+
+/* Tema claro (padrão). Todo texto tem contraste mínimo de 4,5:1 com o fundo (WCAG 2.1 AA). */
+:root {
+  color-scheme: light;
+  --fundo: #f6f4ec;
+  --superficie: #ffffff;
+  --menu: #fdfcf8;
+  --realce: #e6efe2;
+  --borda: #d3dccd;
+  --borda-forte: #a9c0a6;
+  --titulo: #12301c;
+  --suave: #4a6351;
+  --dica: #627567;
+  --primario: #2e7d32;
+  --primario-forte: #256629;
+
+  /* Os tons do Tailwind usados nas telas foram escolhidos para fundo escuro; aqui, os equivalentes para fundo claro. */
+  --color-gray-200: #1f2a22;
+  --color-gray-300: #334139;
+  --color-gray-400: #47564c;
+  --color-gray-500: #56655b;
+  --color-green-400: #276b2b;
+  --color-green-500: #2a722e;
+  --color-green-900: #8cbf90;
+  --color-green-950: #c9e6ca;
+  --color-red-300: #9b1c1c;
+  --color-red-400: #b3261e;
+  --color-red-500: #c22a22;
+  --color-red-900: #d9908a;
+  --color-red-950: #f6cfcb;
+  --color-yellow-500: #805300;
+  --color-yellow-900: #d9b45b;
+  --color-yellow-950: #f8e2ae;
+  --color-blue-400: #1d5fa8;
+  --color-blue-500: #1d5fa8;
+  --color-blue-900: #94b8df;
+  --color-blue-950: #cfe0f3;
+}
+
+/* Tema escuro: as cores originais, com o texto secundário mais claro para atingir o mesmo contraste. */
+[data-tema="escuro"] {
+  color-scheme: dark;
+  --fundo: #08100a;
+  --superficie: #0c170f;
+  --menu: #0a120c;
+  --realce: #122216;
+  --borda: #1a2e20;
+  --borda-forte: #1a3320;
+  --titulo: #ffffff;
+  --suave: #84ab8e;
+  --dica: #789880;
+  --primario: #2e7d32;
+  --primario-forte: #37913c;
+
+  --color-gray-200: oklch(92.8% 0.006 264.531);
+  --color-gray-300: oklch(87.2% 0.01 258.338);
+  --color-gray-400: oklch(70.7% 0.022 261.325);
+  --color-gray-500: #8f98a6;
+  --color-green-400: oklch(79.2% 0.209 151.711);
+  --color-green-500: oklch(72.3% 0.219 149.579);
+  --color-green-900: oklch(39.3% 0.095 152.535);
+  --color-green-950: oklch(26.6% 0.065 152.934);
+  --color-red-300: oklch(80.8% 0.114 19.571);
+  --color-red-400: oklch(70.4% 0.191 22.216);
+  --color-red-500: #f4595c;
+  --color-red-900: oklch(39.6% 0.141 25.723);
+  --color-red-950: oklch(25.8% 0.092 26.042);
+  --color-yellow-500: oklch(79.5% 0.184 86.047);
+  --color-yellow-900: oklch(42.1% 0.095 57.708);
+  --color-yellow-950: oklch(28.6% 0.066 53.813);
+  --color-blue-400: oklch(70.7% 0.165 254.624);
+  --color-blue-500: #5b9df5;
+  --color-blue-900: oklch(37.9% 0.146 265.522);
+  --color-blue-950: oklch(28.2% 0.091 267.935);
+}
