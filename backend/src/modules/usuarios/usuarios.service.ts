@@ -1,7 +1,9 @@
 import { randomInt } from 'node:crypto';
 import bcrypt from 'bcryptjs';
+import type { Prisma } from '../../generated/prisma/client.js';
 import { AppError } from '../../lib/AppError.js';
 import { prisma } from '../../lib/prisma.js';
+import { travar } from '../../lib/trava.js';
 import type { AtualizarUsuario, CriarUsuario } from './usuarios.schema.js';
 
 /** Campos que podem sair da API (nunca o hash da senha). */
@@ -31,9 +33,14 @@ async function garantirEmailDisponivel(email: string, ignorarId?: number) {
   if (existente) throw new AppError(409, 'EMAIL_DUPLICADO', `O e-mail ${email} já está cadastrado`);
 }
 
-/** RN11 — o sistema nunca pode ficar sem ao menos um administrador ativo. */
-async function garantirOutroAdminAtivo(id: number) {
-  const outros = await prisma.usuario.count({ where: { perfil: 'ADMIN', ativo: true, NOT: { id } } });
+/**
+ * RN11 — o sistema nunca pode ficar sem ao menos um administrador ativo.
+ * A trava faz a contagem e a gravação valerem como um passo só: dois administradores
+ * que se desativam ao mesmo tempo são atendidos um depois do outro.
+ */
+async function garantirOutroAdminAtivo(tx: Prisma.TransactionClient, id: number) {
+  await travar(tx, 'ADMINISTRADORES');
+  const outros = await tx.usuario.count({ where: { perfil: 'ADMIN', ativo: true, NOT: { id } } });
   if (outros === 0) {
     throw new AppError(422, 'ULTIMO_ADMIN', 'Este é o único administrador ativo. Cadastre ou ative outro administrador antes.');
   }
@@ -55,14 +62,13 @@ export async function atualizar(id: number, { senha, ...dados }: AtualizarUsuari
   if (deixaDeSerAdmin) {
     // RN11 — o administrador não pode tirar o próprio perfil (perderia o acesso a esta tela).
     if (id === adminId) throw new AppError(422, 'AUTO_REBAIXAMENTO', 'Você não pode remover o seu próprio perfil de administrador');
-    if (atual.ativo) await garantirOutroAdminAtivo(id);
   }
+  // Senha definida pelo administrador para outra pessoa vale como temporária.
+  const novaSenha = senha && { senhaHash: await bcrypt.hash(senha, 10), trocarSenha: id !== adminId };
 
-  return prisma.usuario.update({
-    where: { id },
-    // Senha definida pelo administrador para outra pessoa vale como temporária.
-    data: { ...dados, ...(senha && { senhaHash: await bcrypt.hash(senha, 10), trocarSenha: id !== adminId }) },
-    select: publicos,
+  return prisma.$transaction(async (tx) => {
+    if (deixaDeSerAdmin && atual.ativo) await garantirOutroAdminAtivo(tx, id);
+    return tx.usuario.update({ where: { id }, data: { ...dados, ...novaSenha }, select: publicos });
   });
 }
 
@@ -73,11 +79,12 @@ export async function atualizar(id: number, { senha, ...dados }: AtualizarUsuari
  */
 export async function alterarStatus(id: number, ativo: boolean, adminId: number) {
   const atual = await buscar(id);
-  if (!ativo) {
-    if (id === adminId) throw new AppError(422, 'AUTO_DESATIVACAO', 'Você não pode desativar a sua própria conta');
-    if (atual.perfil === 'ADMIN') await garantirOutroAdminAtivo(id);
-  }
-  return prisma.usuario.update({ where: { id }, data: { ativo }, select: publicos });
+  if (!ativo && id === adminId) throw new AppError(422, 'AUTO_DESATIVACAO', 'Você não pode desativar a sua própria conta');
+
+  return prisma.$transaction(async (tx) => {
+    if (!ativo && atual.perfil === 'ADMIN') await garantirOutroAdminAtivo(tx, id);
+    return tx.usuario.update({ where: { id }, data: { ativo }, select: publicos });
+  });
 }
 
 /** Sem letras e números parecidos (0/O, 1/l/I), para ditar a senha sem erro. */

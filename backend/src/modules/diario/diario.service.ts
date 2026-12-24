@@ -33,13 +33,21 @@ async function garantirTalhao(talhaoId: number | null | undefined) {
   if (!talhao) throw new AppError(422, 'TALHAO_NAO_ENCONTRADO', 'O talhão selecionado não existe');
 }
 
-/** RN10 — o autor é sempre o usuário autenticado (nunca um campo do formulário). */
+/**
+ * RN10 — o autor é sempre o usuário autenticado (nunca um campo do formulário).
+ * Um registro feito sem internet traz a chaveCliente. Se o envio se repetir (a resposta
+ * se perdeu no caminho, por exemplo), a API devolve o registro já gravado, sem duplicar.
+ */
 export async function criar(dados: CriarRegistro, autorId: number) {
   await garantirTalhao(dados.talhaoId);
-  return prisma.registroDiario.create({
-    data: { ...dados, data: dados.data ?? new Date(), autorId },
-    include: relacoes,
-  });
+  const data = { ...dados, data: dados.data ?? new Date(), autorId };
+  if (!dados.chaveCliente) return prisma.registroDiario.create({ data, include: relacoes });
+
+  // O índice único resolve também dois envios simultâneos: ON CONFLICT DO NOTHING ignora o segundo.
+  await prisma.registroDiario.createMany({ data: [data], skipDuplicates: true });
+  const registro = await prisma.registroDiario.findUniqueOrThrow({ where: { chaveCliente: dados.chaveCliente }, include: relacoes });
+  if (registro.autorId !== autorId) throw new AppError(409, 'CHAVE_EM_USO', 'Esta chave já pertence a outro registro');
+  return registro;
 }
 
 /** RN10 — só o autor do registro ou um ADMIN pode alterá-lo ou excluí-lo. */

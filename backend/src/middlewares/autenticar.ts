@@ -28,10 +28,15 @@ export const autenticar: RequestHandler = async (req, _res, next) => {
   // Consulta o banco para que um usuário desativado perca o acesso na hora.
   const usuario = await prisma.usuario.findUnique({
     where: { id: usuarioId },
-    select: { id: true, nome: true, perfil: true, ativo: true },
+    select: { id: true, nome: true, perfil: true, ativo: true, trocarSenha: true },
   });
   if (!usuario || !usuario.ativo) {
     throw new AppError(401, 'USUARIO_SEM_ACESSO', 'Usuário sem acesso ao sistema');
+  }
+
+  // Senha temporária dá acesso somente às rotas de /auth, até o usuário criar a própria senha.
+  if (usuario.trocarSenha && req.baseUrl !== '/api/auth') {
+    throw new AppError(403, 'SENHA_TEMPORARIA', 'Crie uma nova senha para continuar');
   }
 
   req.usuario = { id: usuario.id, nome: usuario.nome, perfil: usuario.perfil };

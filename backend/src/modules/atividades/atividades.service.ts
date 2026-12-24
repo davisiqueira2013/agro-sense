@@ -126,8 +126,10 @@ export async function atualizar(id: number, dados: AtualizarAtividade) {
     await garantirSemVentoForte(dados.talhaoId ?? atual.talhaoId, dados.dataPrevista ?? atual.dataPrevista);
   }
 
-  const atividade = await prisma.atividade.update({ where: { id }, data: dados, include: relacoes });
-  return comSituacao(atividade);
+  // A condição do status impede editar uma atividade concluída por outra pessoa neste meio-tempo (RN04).
+  const { count } = await prisma.atividade.updateMany({ where: { id, status: { not: 'CONCLUIDA' } }, data: dados });
+  if (count === 0) throw new AppError(422, 'ATIVIDADE_CONCLUIDA', 'Atividade concluída não pode ser alterada');
+  return comSituacao(await buscar(id));
 }
 
 /** RN04 — iniciar (AGENDADA → EM_ANDAMENTO) ou concluir (→ CONCLUIDA, grava a data de conclusão). */
@@ -145,12 +147,16 @@ export async function alterarStatus(id: number, novoStatus: 'EM_ANDAMENTO' | 'CO
     await garantirSemVentoForte(atual.talhaoId, new Date());
   }
 
-  const atividade = await prisma.atividade.update({
-    where: { id },
+  // Troca condicional: só grava se o status ainda for o que foi lido acima.
+  // Com pedidos simultâneos, o primeiro muda o status e os demais não encontram a linha.
+  const { count } = await prisma.atividade.updateMany({
+    where: { id, status: atual.status },
     data: { status: novoStatus, dataConclusao: novoStatus === 'CONCLUIDA' ? new Date() : null },
-    include: relacoes,
   });
-  return comSituacao(atividade);
+  if (count === 0) {
+    throw new AppError(422, 'TRANSICAO_INVALIDA', 'Esta atividade acabou de ser alterada por outra pessoa. Atualize a lista');
+  }
+  return comSituacao(await buscar(id));
 }
 
 export async function excluir(id: number) {

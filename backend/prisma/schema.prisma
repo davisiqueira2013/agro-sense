@@ -148,6 +148,8 @@ model RegistroDiario {
   data         DateTime          @default(now())
   autorId      Int
   talhaoId     Int?
+  /// Chave gerada no aparelho para registros criados sem internet; evita duplicar no reenvio.
+  chaveCliente String?           @unique
   criadoEm     DateTime          @default(now())
   atualizadoEm DateTime          @updatedAt
 

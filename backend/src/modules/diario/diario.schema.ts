@@ -13,7 +13,11 @@ const camposRegistro = z.object({
 });
 
 /** Corpo de POST /diario. O autor NÃO vem do formulário: é sempre o usuário do token (RN10). */
-export const criarRegistroSchema = camposRegistro.extend({ categoria: camposRegistro.shape.categoria.default('GERAL') });
+export const criarRegistroSchema = camposRegistro.extend({
+  categoria: camposRegistro.shape.categoria.default('GERAL'),
+  /** Gerada no aparelho quando o registro é feito sem internet. */
+  chaveCliente: z.uuid('Chave inválida').optional(),
+});
 
 /** Corpo de PUT /diario/:id (sem padrões). talhaoId null remove o vínculo com o talhão. */
 export const atualizarRegistroSchema = camposRegistro.partial().extend({

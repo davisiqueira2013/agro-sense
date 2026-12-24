@@ -45,7 +45,8 @@ jobs:
       - run: npm run typecheck
       - run: npm run build
       # Cria o banco agrosense_test, aplica as migrations e roda todos os testes (.env.test).
-      - run: npm test
+      # Falha também se a cobertura cair abaixo do mínimo definido em vitest.config.ts.
+      - run: npm run test:cobertura
 
   frontend:
     name: Frontend (lint + tipos + testes + build)
